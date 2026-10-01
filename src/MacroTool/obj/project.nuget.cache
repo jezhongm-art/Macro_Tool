@@ -1,13 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "dV/01bd42cM=",
+  "dgSpecHash": "alzzbhpcQhM=",
   "success": true,
   "projectFilePath": "C:\\Users\\it252095.TSITCL\\Desktop\\Project\\Macro_Tool\\src\\MacroTool\\MacroTool.csproj",
-  "expectedPackageFiles": [
-    "C:\\Users\\it252095.TSITCL\\.nuget\\packages\\microsoft.net.illink.tasks\\8.0.31\\microsoft.net.illink.tasks.8.0.31.nupkg.sha512",
-    "C:\\Users\\it252095.TSITCL\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\8.0.31\\microsoft.netcore.app.runtime.win-x64.8.0.31.nupkg.sha512",
-    "C:\\Users\\it252095.TSITCL\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\8.0.31\\microsoft.windowsdesktop.app.runtime.win-x64.8.0.31.nupkg.sha512",
-    "C:\\Users\\it252095.TSITCL\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\8.0.31\\microsoft.aspnetcore.app.runtime.win-x64.8.0.31.nupkg.sha512"
-  ],
+  "expectedPackageFiles": [],
   "logs": []
 }

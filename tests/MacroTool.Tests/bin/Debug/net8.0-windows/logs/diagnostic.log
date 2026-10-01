@@ -117,3 +117,2722 @@
 [2026-10-01 11:39:10.853] [TID:28] [HookThread] Unhook Keyboard: result=True
 [2026-10-01 11:39:10.869] [TID:19] [HookManager] HookThread joined: True
 [2026-10-01 11:39:10.881] [TID:19] [HookManager] StopHooks completed
+[2026-10-01 11:43:55.107] [TID:16] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 11:43:55.136] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 11:43:55.146] [TID:28] [HookThread] OpenInputDesktop: handle=0x6B4, err=0
+[2026-10-01 11:43:55.157] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 11:43:55.166] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 11:43:55.175] [TID:28] [HookThread] Thread started. TID=27656, Module=testhost.exe, hModule=140697829703680
+[2026-10-01 11:43:55.188] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=7473927, lastError=0
+[2026-10-01 11:43:55.194] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=14354755, lastError=0
+[2026-10-01 11:43:55.203] [TID:28] [HookThread] Entering message loop
+[2026-10-01 11:43:55.213] [TID:16] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:43:55.322] [TID:16] [HookManager] StopHooks requested
+[2026-10-01 11:43:55.329] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 11:43:55.338] [TID:28] [HookThread] Exited message loop
+[2026-10-01 11:43:55.350] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 11:43:55.362] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:43:55.370] [TID:16] [HookManager] HookThread joined: True
+[2026-10-01 11:43:55.378] [TID:16] [HookManager] StopHooks completed
+[2026-10-01 11:58:42.632] [TID:20] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 11:58:42.665] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 11:58:42.691] [TID:28] [HookThread] OpenInputDesktop: handle=0x6DC, err=0
+[2026-10-01 11:58:42.712] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 11:58:42.730] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 11:58:42.748] [TID:28] [HookThread] Thread started. TID=10584, Module=testhost.exe, hModule=140697829703680
+[2026-10-01 11:58:42.757] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=12323735, lastError=0
+[2026-10-01 11:58:42.764] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=32377745, lastError=0
+[2026-10-01 11:58:42.771] [TID:28] [HookThread] Entering message loop
+[2026-10-01 11:58:42.778] [TID:20] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:58:42.791] [TID:18] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 11:58:42.813] [TID:18] [GlobalHotkeyManager] Settings saved successfully to C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 11:58:42.837] [TID:18] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 11:58:42.868] [TID:18] [MacroRecorder] Recording started
+[2026-10-01 11:58:42.878] [TID:18] [MacroRecorder] Suppressed shortcut key event: VK=0x52 ('R')
+[2026-10-01 11:58:42.897] [TID:20] [HookManager] StopHooks requested
+[2026-10-01 11:58:42.913] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 11:58:42.922] [TID:28] [HookThread] Exited message loop
+[2026-10-01 11:58:42.935] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 11:58:42.949] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:58:42.964] [TID:20] [HookManager] HookThread joined: True
+[2026-10-01 11:58:42.980] [TID:20] [HookManager] StopHooks completed
+[2026-10-01 12:08:49.636] [TID:17] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 12:08:49.648] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:08:49.661] [TID:21] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:08:49.672] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:08:49.684] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:08:49.698] [TID:16] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.706] [TID:18] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.715] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.726] [TID:28] [HookThread] OpenInputDesktop: handle=0x72C, err=0
+[2026-10-01 12:08:49.738] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:08:49.748] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 12:08:49.758] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:08:49.766] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=0, Speed=10
+[2026-10-01 12:08:49.776] [TID:16] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.788] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:08:49.795] [TID:19] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:08:49.801] [TID:18] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.809] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:08:49.819] [TID:28] [HookThread] Thread started. TID=24996, Module=testhost.exe, hModule=140697829703680
+[2026-10-01 12:08:49.826] [TID:19] [GlobalHotkeyManager] Settings saved successfully to C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:08:49.833] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:08:49.843] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.853] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=16124721, lastError=0
+[2026-10-01 12:08:49.860] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.869] [TID:18] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.878] [TID:19] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:08:49.892] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=39061901, lastError=0
+[2026-10-01 12:08:49.918] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:08:49.927] [TID:17] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 12:08:49.933] [TID:28] [HookThread] Entering message loop
+[2026-10-01 12:08:49.940] [TID:27] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:49.954] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:08:49.970] [TID:25] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:08:49.982] [TID:19] [MacroRecorder] Recording started
+[2026-10-01 12:08:49.991] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:50.005] [TID:19] [MacroRecorder] Suppressed shortcut key event: VK=0x52 ('R')
+[2026-10-01 12:08:50.017] [TID:29] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        2
+Recorded Events:          1
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:08:50.035] [TID:25] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:08:50.049] [TID:17] [HookManager] StopHooks requested
+[2026-10-01 12:08:50.065] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 12:08:50.075] [TID:28] [HookThread] Exited message loop
+[2026-10-01 12:08:50.085] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 12:08:50.096] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 12:08:50.108] [TID:17] [HookManager] HookThread joined: True
+[2026-10-01 12:08:50.117] [TID:17] [HookManager] StopHooks completed
+[2026-10-01 12:08:50.256] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:08:50.132] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=28324 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:08:50.133] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=28324 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:08:50.133] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=28324 Result=EXTERNAL Reason=BYPASS
+  [12:08:50.134] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=28324 Result=EXTERNAL Reason=BYPASS
+  [12:08:50.134] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=28324 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:08:50.274] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=4, Repeat=1, Speed=5
+[2026-10-01 12:08:50.337] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:08:50.132] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=28324 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:08:50.133] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=28324 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:08:50.133] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=28324 Result=EXTERNAL Reason=BYPASS
+  [12:08:50.134] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=28324 Result=EXTERNAL Reason=BYPASS
+  [12:08:50.134] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=28324 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:10:26.091] [TID:16] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 12:10:26.107] [TID:17] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:10:26.114] [TID:19] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:10:26.123] [TID:20] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:10:26.135] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:10:26.142] [TID:17] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.149] [TID:20] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.158] [TID:28] [HookThread] OpenInputDesktop: handle=0x718, err=0
+[2026-10-01 12:10:26.170] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.178] [TID:17] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:10:26.185] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 12:10:26.194] [TID:20] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:10:26.205] [TID:18] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:10:26.212] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=0, Speed=10
+[2026-10-01 12:10:26.220] [TID:17] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.232] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:10:26.240] [TID:20] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.246] [TID:18] [GlobalHotkeyManager] Settings saved successfully to C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:10:26.255] [TID:17] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:10:26.265] [TID:28] [HookThread] Thread started. TID=22824, Module=testhost.exe, hModule=140697829703680
+[2026-10-01 12:10:26.276] [TID:20] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:10:26.283] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.290] [TID:18] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:10:26.300] [TID:11] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.326] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=56757091, lastError=0
+[2026-10-01 12:10:26.341] [TID:20] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.351] [TID:23] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:10:26.365] [TID:21] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:10:26.373] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=76482603, lastError=0
+[2026-10-01 12:10:26.379] [TID:23] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.384] [TID:21] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.393] [TID:18] [MacroRecorder] Recording started
+[2026-10-01 12:10:26.402] [TID:28] [HookThread] Entering message loop
+[2026-10-01 12:10:26.412] [TID:16] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 12:10:26.419] [TID:23] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:10:26.428] [TID:21] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:10:26.439] [TID:18] [MacroRecorder] Suppressed shortcut key event: VK=0x52 ('R')
+[2026-10-01 12:10:26.448] [TID:11] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        2
+Recorded Events:          1
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.456] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.475] [TID:23] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:10:26.520] [TID:16] [HookManager] StopHooks requested
+[2026-10-01 12:10:26.534] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 12:10:26.541] [TID:28] [HookThread] Exited message loop
+[2026-10-01 12:10:26.548] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 12:10:26.557] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 12:10:26.567] [TID:11] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:10:26.574] [TID:16] [HookManager] HookThread joined: True
+[2026-10-01 12:10:26.580] [TID:16] [HookManager] StopHooks completed
+[2026-10-01 12:10:26.587] [TID:26] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:10:26.652] [TID:11] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:10:26.590] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:10:26.591] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:10:26.592] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.592] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.593] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:10:26.705] [TID:25] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:10:26.917] [TID:11] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:10:26.590] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:10:26.591] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:10:26.592] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.592] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.593] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:10:26.940] [TID:26] [MacroPlayer] PlayAsync started. TotalEvents=4, Repeat=1, Speed=5
+[2026-10-01 12:10:27.004] [TID:11] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:10:26.590] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:10:26.591] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:10:26.592] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.592] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.593] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:10:27.017] [TID:19] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:10:27.080] [TID:11] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:10:26.590] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:10:26.591] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:10:26.592] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.592] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.593] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:10:27.094] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:10:27.167] [TID:11] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:10:26.590] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:10:26.591] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:10:26.592] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.592] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=10220 Result=EXTERNAL Reason=BYPASS
+  [12:10:26.593] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=10220 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:19.373] [TID:20] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 12:11:19.395] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:11:19.410] [TID:19] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:19.427] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:19.443] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:11:19.461] [TID:18] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.473] [TID:16] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.490] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.508] [TID:28] [HookThread] OpenInputDesktop: handle=0x71C, err=0
+[2026-10-01 12:11:19.526] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:19.540] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:11:19.548] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 12:11:19.560] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=0, Speed=10
+[2026-10-01 12:11:19.577] [TID:21] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:11:19.593] [TID:16] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.610] [TID:18] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.622] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:11:19.633] [TID:21] [GlobalHotkeyManager] Settings saved successfully to C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:11:19.644] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:19.658] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:11:19.665] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.676] [TID:28] [HookThread] Thread started. TID=24460, Module=testhost.exe, hModule=140697829703680
+[2026-10-01 12:11:19.688] [TID:21] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:11:19.696] [TID:18] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.713] [TID:29] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.739] [TID:26] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:19.759] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=17500939, lastError=0
+[2026-10-01 12:11:19.776] [TID:26] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.795] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=56822627, lastError=0
+[2026-10-01 12:11:19.813] [TID:28] [HookThread] Entering message loop
+[2026-10-01 12:11:19.832] [TID:24] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:19.851] [TID:20] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 12:11:19.866] [TID:26] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:11:19.877] [TID:21] [MacroRecorder] Recording started
+[2026-10-01 12:11:19.886] [TID:24] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.898] [TID:21] [MacroRecorder] Suppressed shortcut key event: VK=0x52 ('R')
+[2026-10-01 12:11:19.908] [TID:29] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        2
+Recorded Events:          1
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.915] [TID:24] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:19.926] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:11:19.938] [TID:29] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:19.968] [TID:20] [HookManager] StopHooks requested
+[2026-10-01 12:11:19.975] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 12:11:19.981] [TID:28] [HookThread] Exited message loop
+[2026-10-01 12:11:19.992] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 12:11:20.004] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 12:11:20.013] [TID:29] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:20.027] [TID:20] [HookManager] HookThread joined: True
+[2026-10-01 12:11:20.037] [TID:20] [HookManager] StopHooks completed
+[2026-10-01 12:11:20.048] [TID:17] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:11:20.121] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:20.056] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:20.059] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:20.063] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.063] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.064] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:20.192] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:11:20.420] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:20.056] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:20.059] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:20.063] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.063] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.064] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:20.462] [TID:21] [MacroPlayer] PlayAsync started. TotalEvents=4, Repeat=1, Speed=5
+[2026-10-01 12:11:20.537] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:20.056] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:20.059] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:20.063] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.063] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.064] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:20.561] [TID:23] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:11:20.623] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:20.056] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:20.059] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:20.063] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.063] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.064] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:20.640] [TID:21] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:11:20.715] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:20.056] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:20.059] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:20.063] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.063] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=25080 Result=EXTERNAL Reason=BYPASS
+  [12:11:20.064] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=25080 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:49.665] [TID:19] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 12:11:49.683] [TID:20] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:49.697] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:49.711] [TID:17] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:11:49.725] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:11:49.739] [TID:17] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:49.751] [TID:16] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:49.764] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:49.778] [TID:28] [HookThread] OpenInputDesktop: handle=0x710, err=0
+[2026-10-01 12:11:49.795] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:49.814] [TID:17] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:11:49.826] [TID:18] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:11:49.839] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 12:11:49.856] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=0, Speed=10
+[2026-10-01 12:11:49.867] [TID:16] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:49.883] [TID:17] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:49.894] [TID:18] [GlobalHotkeyManager] Settings saved successfully to C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:11:49.907] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:11:49.917] [TID:16] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:49.933] [TID:17] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:11:49.945] [TID:28] [HookThread] Thread started. TID=5244, Module=testhost.exe, hModule=140697829703680
+[2026-10-01 12:11:49.959] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:49.971] [TID:18] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:11:49.987] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:50.004] [TID:17] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:50.023] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=35523509, lastError=0
+[2026-10-01 12:11:50.045] [TID:26] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:50.062] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=33491685, lastError=0
+[2026-10-01 12:11:50.081] [TID:22] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:50.097] [TID:26] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:50.123] [TID:19] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 12:11:50.139] [TID:28] [HookThread] Entering message loop
+[2026-10-01 12:11:50.154] [TID:22] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:50.170] [TID:18] [MacroRecorder] Recording started
+[2026-10-01 12:11:50.190] [TID:26] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:11:50.215] [TID:22] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:11:50.238] [TID:18] [MacroRecorder] Suppressed shortcut key event: VK=0x52 ('R')
+[2026-10-01 12:11:50.263] [TID:10] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        2
+Recorded Events:          1
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:50.309] [TID:19] [HookManager] StopHooks requested
+[2026-10-01 12:11:50.339] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        2
+Recorded Events:          1
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:50.366] [TID:26] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:11:50.382] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 12:11:50.395] [TID:28] [HookThread] Exited message loop
+[2026-10-01 12:11:50.402] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 12:11:50.413] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 12:11:50.427] [TID:19] [HookManager] HookThread joined: True
+[2026-10-01 12:11:50.439] [TID:19] [HookManager] StopHooks completed
+[2026-10-01 12:11:50.454] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:11:50.479] [TID:21] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:11:50.548] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:50.458] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:50.461] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:50.465] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.466] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.467] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:50.560] [TID:22] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:11:50.778] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:50.458] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:50.461] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:50.465] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.466] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.467] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:50.798] [TID:21] [MacroPlayer] PlayAsync started. TotalEvents=4, Repeat=1, Speed=5
+[2026-10-01 12:11:50.857] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:50.458] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:50.461] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:50.465] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.466] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.467] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:50.874] [TID:23] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:11:50.937] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:50.458] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:50.461] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:50.465] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.466] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.467] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:11:50.949] [TID:21] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:11:51.023] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:11:50.458] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:11:50.461] MOUSE at (842,419) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:11:50.465] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.466] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=22824 Result=EXTERNAL Reason=BYPASS
+  [12:11:50.467] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=22824 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:17:17.297] [TID:17] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 12:17:17.313] [TID:20] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:17:17.328] [TID:19] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:17:17.339] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:17:17.356] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:17:17.370] [TID:19] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.383] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.401] [TID:18] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.410] [TID:28] [HookThread] OpenInputDesktop: handle=0x71C, err=0
+[2026-10-01 12:17:17.424] [TID:19] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:17:17.433] [TID:21] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:17:17.444] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=0, Speed=10
+[2026-10-01 12:17:17.454] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:17:17.467] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 12:17:17.476] [TID:19] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.488] [TID:21] [GlobalHotkeyManager] Settings saved successfully to C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:17:17.502] [TID:18] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.512] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 12:17:17.526] [TID:19] [MacroPlayer] PlayAsync started. TotalEvents=1, Repeat=1, Speed=10
+[2026-10-01 12:17:17.535] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.543] [TID:21] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 12:17:17.557] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:17:17.575] [TID:28] [HookThread] Thread started. TID=5512, Module=testhost.exe, hModule=140697829703680
+[2026-10-01 12:17:17.586] [TID:19] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.598] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:17:17.614] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.630] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=18417591, lastError=0
+[2026-10-01 12:17:17.641] [TID:27] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          0
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        0
+Recorded Events:          0
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.656] [TID:21] [MacroRecorder] Recording started
+[2026-10-01 12:17:17.668] [TID:22] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:17:17.680] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=14485677, lastError=0
+[2026-10-01 12:17:17.691] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:17:17.701] [TID:21] [MacroRecorder] Suppressed shortcut key event: VK=0x52 ('R')
+[2026-10-01 12:17:17.713] [TID:22] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        2
+Recorded Events:          1
+UI Events:                0
+Recording Stop:           0
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.725] [TID:28] [HookThread] Entering message loop
+[2026-10-01 12:17:17.736] [TID:17] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 12:17:17.746] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.761] [TID:22] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=10
+[2026-10-01 12:17:17.774] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:17:17.788] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.848] [TID:17] [HookManager] StopHooks requested
+[2026-10-01 12:17:17.862] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.874] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 12:17:17.884] [TID:28] [HookThread] Exited message loop
+[2026-10-01 12:17:17.899] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:17:17.910] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 12:17:17.923] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 12:17:17.939] [TID:17] [HookManager] HookThread joined: True
+[2026-10-01 12:17:17.950] [TID:17] [HookManager] StopHooks completed
+[2026-10-01 12:17:17.963] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      0
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+===================================
+
+[2026-10-01 12:17:17.976] [TID:23] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=1
+[2026-10-01 12:17:18.190] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:17:17.966] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:17:17.968] MOUSE at (869,339) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:17:17.969] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=24888 Result=EXTERNAL Reason=BYPASS
+  [12:17:17.969] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=24888 Result=EXTERNAL Reason=BYPASS
+  [12:17:17.969] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:17:18.206] [TID:25] [MacroPlayer] PlayAsync started. TotalEvents=4, Repeat=1, Speed=5
+[2026-10-01 12:17:18.268] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:17:17.966] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:17:17.968] MOUSE at (869,339) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:17:17.969] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=24888 Result=EXTERNAL Reason=BYPASS
+  [12:17:17.969] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=24888 Result=EXTERNAL Reason=BYPASS
+  [12:17:17.969] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:17:18.282] [TID:18] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:17:18.350] [TID:9] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:17:17.966] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:17:17.968] MOUSE at (869,339) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:17:17.969] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=24888 Result=EXTERNAL Reason=BYPASS
+  [12:17:17.969] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=24888 Result=EXTERNAL Reason=BYPASS
+  [12:17:17.969] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+
+[2026-10-01 12:17:18.368] [TID:27] [MacroPlayer] PlayAsync started. TotalEvents=2, Repeat=1, Speed=0.1
+[2026-10-01 12:17:18.440] [TID:7] [MacroPlayer] Playback finished/terminated. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      0
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      3
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   2
+Keyboard Filter Rejected: 0
+Mouse Events Created:     0
+Keyboard Events Created:  0
+Recorder Received:        3
+Recorded Events:          2
+UI Events:                0
+Recording Stop:           1
+--- Playback SendInput Summary ---
+  Playback Left:   Down=0, Up=0
+  Playback Right:  Down=0, Up=0
+  Playback Middle: Down=0, Up=0
+  Playback Keys:   Down=0, Up=0
+--- Safety Release Summary ---
+  Safety Left Up:   0
+  Safety Right Up:  0
+  Safety Middle Up: 0
+  Safety Keys Up:   0
+--- Recent Filter Decisions (Last 30) ---
+  [12:17:17.966] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_FOREGROUND
+  [12:17:17.968] MOUSE at (869,339) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_PID
+  [12:17:17.969] MOUSE at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=24888 Result=EXTERNAL Reason=BYPASS
+  [12:17:17.969] KBD at (0,0) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=24888 Result=EXTERNAL Reason=BYPASS
+  [12:17:17.969] MOUSE at (0,0) TargetHwnd=0x20564(PID=14076) FgHwnd=0x10556(PID=14076) AppPid=24888 Result=EXTERNAL Reason=EXTERNAL_PID
+===================================
+

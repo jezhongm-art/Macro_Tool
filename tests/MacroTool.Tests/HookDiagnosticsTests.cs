@@ -19,25 +19,42 @@ public class HookDiagnosticsTests
     [Fact]
     public void TestWindowFromPointAndForeground()
     {
+        IntPtr hDesktop = NativeMethods.OpenInputDesktop(0, false, 0x01FF);
+        bool setDesk = false;
+        int lastDeskErr = 0;
+        if (hDesktop != IntPtr.Zero)
+        {
+            setDesk = NativeMethods.SetThreadDesktop(hDesktop);
+            lastDeskErr = Marshal.GetLastWin32Error();
+        }
+
         var filter = new WindowFilter();
         var curPid = (uint)Environment.ProcessId;
+
+        // Cursor pos
+        bool hasCursor = NativeMethods.GetCursorPos(out var curPos);
 
         // Foreground
         IntPtr fgHwnd = NativeMethods.GetForegroundWindow();
         NativeMethods.GetWindowThreadProcessId(fgHwnd, out uint fgPid);
 
-        // WindowFromPoint at (0, 0)
-        IntPtr ptHwnd0 = NativeMethods.WindowFromPoint(new NativeStructs.POINT(0, 0));
-        NativeMethods.GetWindowThreadProcessId(ptHwnd0, out uint ptPid0);
+        // WindowFromPoint at cursor
+        IntPtr curHwnd = NativeMethods.WindowFromPoint(curPos);
+        NativeMethods.GetWindowThreadProcessId(curHwnd, out uint curPointPid);
 
         // WindowFromPoint at (500, 500)
         IntPtr ptHwnd500 = NativeMethods.WindowFromPoint(new NativeStructs.POINT(500, 500));
         NativeMethods.GetWindowThreadProcessId(ptHwnd500, out uint ptPid500);
 
         bool isSelfFg = filter.IsSelfForeground();
-        bool isSelfPt0 = filter.IsSelfWindow(0, 0);
+        bool isSelfCur = filter.IsSelfWindow(curPos.x, curPos.y);
 
-        _output.WriteLine($"curPid={curPid}, fgHwnd=0x{fgHwnd:X}, fgPid={fgPid}, pt0Hwnd=0x{ptHwnd0:X}, pt0Pid={ptPid0}, pt500Hwnd=0x{ptHwnd500:X}, pt500Pid={ptPid500}, isSelfFg={isSelfFg}, isSelfPt0={isSelfPt0}");
+        _output.WriteLine($"curPid={curPid}, hDesktop=0x{hDesktop:X}, setDesk={setDesk}(err={lastDeskErr}), hasCursor={hasCursor} at ({curPos.x},{curPos.y})");
+        _output.WriteLine($"Foreground: HWND=0x{fgHwnd:X}, PID={fgPid}, isSelfFg={isSelfFg}");
+        _output.WriteLine($"AtCursor: HWND=0x{curHwnd:X}, PID={curPointPid}, isSelfCur={isSelfCur}");
+        _output.WriteLine($"At500x500: HWND=0x{ptHwnd500:X}, PID={ptPid500}");
+
+        if (hDesktop != IntPtr.Zero) NativeMethods.CloseDesktop(hDesktop);
     }
 
     [Fact]
@@ -86,5 +103,42 @@ public class HookDiagnosticsTests
 
         hookManager.StopHooks();
         Assert.False(hookManager.IsRunning);
+    }
+
+    [Fact]
+    public void WindowFilter_BypassFilter_AlwaysPasses()
+    {
+        var filter = new WindowFilter();
+        filter.BypassFilter = true;
+
+        // BypassFilter = true ならば IsSelfWindow は常に false (Pass)
+        Assert.False(filter.IsSelfWindow(0, 0));
+        var mouseDecision = MacroTool.Services.DiagnosticCounters.LatestMouseDecision;
+        Assert.True(mouseDecision.HasValue);
+        Assert.Equal("EXTERNAL", mouseDecision.Value.Verdict);
+        Assert.False(mouseDecision.Value.IsSelf);
+
+        // BypassFilter = true ならば IsSelfForeground は常に false (Pass)
+        Assert.False(filter.IsSelfForeground());
+        var kbdDecision = MacroTool.Services.DiagnosticCounters.LatestKeyboardDecision;
+        Assert.True(kbdDecision.HasValue);
+        Assert.Equal("EXTERNAL", kbdDecision.Value.Verdict);
+        Assert.False(kbdDecision.Value.IsSelf);
+    }
+
+    [Fact]
+    public void WindowFilter_WhenPointNotInSelf_VerdictIsExternal()
+    {
+        var filter = new WindowFilter();
+        filter.BypassFilter = false;
+
+        // (0, 0) 通常はデスクトップまたはタスクバー等、テストランナープロセスのウィンドウではない
+        bool isSelf = filter.IsSelfWindow(0, 0);
+        var decision = MacroTool.Services.DiagnosticCounters.LatestMouseDecision;
+        Assert.True(decision.HasValue);
+
+        // 自プロセスのPIDと異なるため、isSelf は false (EXTERNAL または ERROR)
+        Assert.False(isSelf);
+        Assert.NotEqual("SELF", decision.Value.Verdict);
     }
 }

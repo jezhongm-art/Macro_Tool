@@ -25,6 +25,7 @@ public class MacroEditTests
             KeyCalls.Add((virtualKey, scanCode, isExtendedKey, isDown));
 
         public void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys = null) => ReleaseAllCalled = true;
+        public void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys, IEnumerable<MouseButton>? pressedMouseButtons) => ReleaseAllCalled = true;
     }
 
     /// <summary>

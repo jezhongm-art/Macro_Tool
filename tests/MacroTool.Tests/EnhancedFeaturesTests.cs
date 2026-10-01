@@ -19,6 +19,9 @@ public class EnhancedFeaturesTests
         public List<(int vk, int scan, bool ext, bool isDown)> KeyCalls { get; } = new();
         public bool ReleaseAllCalled { get; private set; }
         public List<int>? ReleasedKeys { get; private set; }
+        public List<MouseButton>? ReleasedMouseButtons { get; private set; }
+        public List<MouseButton> AllReleasedMouseButtons { get; } = new();
+        public int ReleaseAllCallCount { get; private set; }
 
         public void SendMouseMove(int x, int y) => MouseMoveCalls.Add((x, y));
         public void SendMouseButton(MouseButton button, bool isDown, int x, int y) => MouseButtonCalls.Add((button, isDown, x, y));
@@ -29,12 +32,29 @@ public class EnhancedFeaturesTests
         public void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys = null)
         {
             ReleaseAllCalled = true;
+            ReleaseAllCallCount++;
             ReleasedKeys = pressedKeys?.ToList();
+        }
+
+        public void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys, IEnumerable<MouseButton>? pressedMouseButtons)
+        {
+            ReleaseAllCalled = true;
+            ReleaseAllCallCount++;
+            ReleasedKeys = pressedKeys?.ToList();
+            ReleasedMouseButtons = pressedMouseButtons?.ToList();
+            if (pressedMouseButtons != null)
+            {
+                AllReleasedMouseButtons.AddRange(pressedMouseButtons);
+            }
         }
 
         public void ResetFlags()
         {
             ReleaseAllCalled = false;
+            ReleaseAllCallCount = 0;
+            ReleasedKeys = null;
+            ReleasedMouseButtons = null;
+            AllReleasedMouseButtons.Clear();
         }
     }
 
@@ -376,5 +396,146 @@ public class EnhancedFeaturesTests
         }
         """;
         Assert.Throws<NotSupportedException>(() => storage.Deserialize(unsupportedVersionJson));
+    }
+
+    [Fact]
+    public async Task Scenario_TestA_NormalPlaybackCompletion_ReleasesOnlyHeldInputs()
+    {
+        // Test A: 通常のマクロ再生完了
+        var simulator = new TestInputSimulator();
+        var safety = new SafetyManager(simulator);
+        using var player = new MacroPlayer(simulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                MacroEvent.CreateMouseButton(MacroEventType.MouseDown, 10, 100, 100, MouseButton.Left),
+                MacroEvent.CreateMouseButton(MacroEventType.MouseUp, 20, 100, 100, MouseButton.Left)
+            }
+        };
+
+        await player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 10.0 }, CancellationToken.None);
+
+        Assert.Equal(1, simulator.ReleaseAllCallCount);
+        Assert.NotNull(simulator.ReleasedMouseButtons);
+        Assert.Empty(simulator.ReleasedMouseButtons); // 完了時は全ボタンUp済みなので空
+        Assert.DoesNotContain(simulator.MouseButtonCalls, c => c.button == MouseButton.Right);
+    }
+
+    [Fact]
+    public async Task Scenario_TestB_StopDuringPlayback_ReleasesHeldInputsExactlyOnce()
+    {
+        // Test B: 再生中に「停止」
+        var simulator = new TestInputSimulator();
+        var safety = new SafetyManager(simulator);
+        using var player = new MacroPlayer(simulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                // 最初(0ms)で左ボタンDownし、その後2000ms待機中に停止される
+                MacroEvent.CreateMouseButton(MacroEventType.MouseDown, 0, 100, 100, MouseButton.Left),
+                MacroEvent.CreateMouseMove(2000, 200, 200)
+            }
+        };
+
+        var playTask = player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 1.0 }, CancellationToken.None);
+        await Task.Delay(50);
+        player.Stop();
+        await playTask;
+
+        Assert.True(simulator.ReleaseAllCallCount >= 1);
+        // 押されたままだった Left のみが解放され、Right は含まれないこと
+        Assert.Contains(MouseButton.Left, simulator.AllReleasedMouseButtons);
+        Assert.DoesNotContain(MouseButton.Right, simulator.AllReleasedMouseButtons);
+    }
+
+    [Fact]
+    public async Task Scenario_TestC_EmergencyStopDuringPlayback_ReleasesHeldInputsSafely()
+    {
+        // Test C: 再生中に F12 (緊急停止)
+        var simulator = new TestInputSimulator();
+        var safety = new SafetyManager(simulator);
+        using var player = new MacroPlayer(simulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                MacroEvent.CreateMouseButton(MacroEventType.MouseDown, 10, 100, 100, MouseButton.Left),
+                MacroEvent.CreateMouseMove(500, 200, 200)
+            }
+        };
+
+        var cts = new CancellationTokenSource();
+        var playTask = player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 0.1 }, cts.Token);
+        await Task.Delay(50);
+        // F12 によるキャンセルシミュレーション
+        player.Stop();
+        cts.Cancel();
+        await playTask;
+
+        Assert.True(simulator.ReleaseAllCallCount >= 1);
+        Assert.DoesNotContain(MouseButton.Right, simulator.AllReleasedMouseButtons);
+    }
+
+    [Fact]
+    public async Task Scenario_TestD_StopDuringPause_ReleasesHeldInputsWithoutUnintendedRightClick()
+    {
+        // Test D: Pause中に停止
+        var simulator = new TestInputSimulator();
+        var safety = new SafetyManager(simulator);
+        using var player = new MacroPlayer(simulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                MacroEvent.CreateMouseMove(10, 100, 100),
+                MacroEvent.CreateMouseMove(500, 200, 200)
+            }
+        };
+
+        var playTask = player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 0.1 }, CancellationToken.None);
+        await Task.Delay(30);
+        player.Pause();
+        await Task.Delay(30);
+        player.Stop();
+        await playTask;
+
+        Assert.True(simulator.ReleaseAllCallCount >= 1);
+        Assert.DoesNotContain(MouseButton.Right, simulator.AllReleasedMouseButtons);
+    }
+
+    [Fact]
+    public async Task Scenario_TestE_EmergencyStopDuringPause_ReleasesHeldInputsWithoutUnintendedRightClick()
+    {
+        // Test E: Pause中に F12
+        var simulator = new TestInputSimulator();
+        var safety = new SafetyManager(simulator);
+        using var player = new MacroPlayer(simulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                MacroEvent.CreateMouseMove(10, 100, 100),
+                MacroEvent.CreateMouseMove(500, 200, 200)
+            }
+        };
+
+        var cts = new CancellationTokenSource();
+        var playTask = player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 0.1 }, cts.Token);
+        await Task.Delay(30);
+        player.Pause();
+        await Task.Delay(30);
+        cts.Cancel();
+        player.Stop();
+        await playTask;
+
+        Assert.True(simulator.ReleaseAllCallCount >= 1);
+        Assert.DoesNotContain(MouseButton.Right, simulator.AllReleasedMouseButtons);
     }
 }

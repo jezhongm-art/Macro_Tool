@@ -8,12 +8,15 @@ public interface ISafetyManager
     void TrackEvent(MacroEvent macroEvent);
     void ReleaseAllHeldInputs();
     void Reset();
+    IReadOnlyCollection<MouseButton> GetHeldMouseButtons();
+    IReadOnlyCollection<int> GetHeldKeys();
 }
 
 public class SafetyManager : ISafetyManager
 {
     private readonly IInputSimulator _inputSimulator;
     private readonly HashSet<int> _pressedKeys = new();
+    private readonly HashSet<MouseButton> _pressedMouseButtons = new();
     private readonly object _lock = new();
 
     public SafetyManager(IInputSimulator inputSimulator)
@@ -23,17 +26,32 @@ public class SafetyManager : ISafetyManager
 
     public void TrackEvent(MacroEvent macroEvent)
     {
-        if (macroEvent.Keyboard == null) return;
-
         lock (_lock)
         {
-            if (macroEvent.Type == MacroEventType.KeyDown)
+            // キーボードイベントの押下追跡
+            if (macroEvent.Keyboard != null)
             {
-                _pressedKeys.Add(macroEvent.Keyboard.VirtualKey);
+                if (macroEvent.Type == MacroEventType.KeyDown)
+                {
+                    _pressedKeys.Add(macroEvent.Keyboard.VirtualKey);
+                }
+                else if (macroEvent.Type == MacroEventType.KeyUp)
+                {
+                    _pressedKeys.Remove(macroEvent.Keyboard.VirtualKey);
+                }
             }
-            else if (macroEvent.Type == MacroEventType.KeyUp)
+
+            // マウスボタンイベントの押下追跡
+            if (macroEvent.Mouse != null)
             {
-                _pressedKeys.Remove(macroEvent.Keyboard.VirtualKey);
+                if (macroEvent.Type == MacroEventType.MouseDown)
+                {
+                    _pressedMouseButtons.Add(macroEvent.Mouse.Button);
+                }
+                else if (macroEvent.Type == MacroEventType.MouseUp)
+                {
+                    _pressedMouseButtons.Remove(macroEvent.Mouse.Button);
+                }
             }
         }
     }
@@ -41,14 +59,17 @@ public class SafetyManager : ISafetyManager
     public void ReleaseAllHeldInputs()
     {
         int[] keysToRelease;
+        MouseButton[] mouseButtonsToRelease;
         lock (_lock)
         {
             keysToRelease = _pressedKeys.ToArray();
             _pressedKeys.Clear();
+            mouseButtonsToRelease = _pressedMouseButtons.ToArray();
+            _pressedMouseButtons.Clear();
         }
 
-        // 全ボタン・全修飾キーおよび追跡中のキーを解放
-        _inputSimulator.ReleaseAllHeldInputs(keysToRelease);
+        // 実際に押下中（Held）のキーおよびマウスボタンのみを安全解放
+        _inputSimulator.ReleaseAllHeldInputs(keysToRelease, mouseButtonsToRelease);
     }
 
     public void Reset()
@@ -56,6 +77,23 @@ public class SafetyManager : ISafetyManager
         lock (_lock)
         {
             _pressedKeys.Clear();
+            _pressedMouseButtons.Clear();
+        }
+    }
+
+    public IReadOnlyCollection<MouseButton> GetHeldMouseButtons()
+    {
+        lock (_lock)
+        {
+            return _pressedMouseButtons.ToArray();
+        }
+    }
+
+    public IReadOnlyCollection<int> GetHeldKeys()
+    {
+        lock (_lock)
+        {
+            return _pressedKeys.ToArray();
         }
     }
 }

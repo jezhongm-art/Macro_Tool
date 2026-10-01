@@ -1,20 +1,20 @@
 ﻿MacroTool
-1.0.0.0
+
 
 winexe
 C#
 .cs
-c:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Debug\net8.0-windows\
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Debug\net8.0-windows\
 MacroTool
 none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP
-c:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\App.xaml
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\App.xaml
 11407045341
 
-43-2024705322
+41494667595
 198494133596
 MainWindow.xaml;
 
-True
+False
 

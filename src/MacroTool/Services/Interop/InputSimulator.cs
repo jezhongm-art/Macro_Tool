@@ -10,6 +10,7 @@ public interface IInputSimulator
     void SendMouseWheel(int x, int y, int wheelDelta);
     void SendKeyboard(int virtualKey, int scanCode, bool isExtendedKey, bool isDown);
     void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys = null);
+    void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys, IEnumerable<MouseButton>? pressedMouseButtons);
 }
 
 public class InputSimulator : IInputSimulator
@@ -56,12 +57,15 @@ public class InputSimulator : IInputSimulator
         {
             case MouseButton.Left:
                 flags |= isDown ? NativeConstants.MOUSEEVENTF_LEFTDOWN : NativeConstants.MOUSEEVENTF_LEFTUP;
+                DiagnosticCounters.IncrementPlaybackMouseButton(MouseButton.Left, isDown);
                 break;
             case MouseButton.Right:
                 flags |= isDown ? NativeConstants.MOUSEEVENTF_RIGHTDOWN : NativeConstants.MOUSEEVENTF_RIGHTUP;
+                DiagnosticCounters.IncrementPlaybackMouseButton(MouseButton.Right, isDown);
                 break;
             case MouseButton.Middle:
                 flags |= isDown ? NativeConstants.MOUSEEVENTF_MIDDLEDOWN : NativeConstants.MOUSEEVENTF_MIDDLEUP;
+                DiagnosticCounters.IncrementPlaybackMouseButton(MouseButton.Middle, isDown);
                 break;
             case MouseButton.XButton1:
                 flags |= isDown ? NativeConstants.MOUSEEVENTF_XDOWN : NativeConstants.MOUSEEVENTF_XUP;
@@ -137,6 +141,8 @@ public class InputSimulator : IInputSimulator
             flags |= NativeConstants.KEYEVENTF_EXTENDEDKEY;
         }
 
+        DiagnosticCounters.IncrementPlaybackKey(isDown);
+
         // スキャンコードが 0 の場合は仮想キーからマッピング
         ushort sCode = (ushort)scanCode;
         if (sCode == 0 && virtualKey != 0)
@@ -164,32 +170,52 @@ public class InputSimulator : IInputSimulator
     }
 
     /// <summary>
-    /// 押しっぱなしになっている可能性のあるすべてのマウスボタン・修飾キー・押下キーを強制解放する
+    /// 押しっぱなしになっている可能性のある指定キーおよびマウスボタンを安全解放する (後方互換オーバーロード)
     /// </summary>
     public void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys = null)
     {
+        ReleaseAllHeldInputs(pressedKeys, null);
+    }
+
+    /// <summary>
+    /// 実際に押下中（Held）のキーおよびマウスボタンのみを安全解放する。
+    /// 押されていないボタン（Right Up等）を無条件に発行しないため、再生完了時の不要な右クリック発生を完全に防止する。
+    /// </summary>
+    public void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys, IEnumerable<MouseButton>? pressedMouseButtons)
+    {
         var inputs = new List<NativeStructs.INPUT>();
 
-        // 1. マウス全ボタンの Up
-        uint[] mouseUpFlags = [
-            NativeConstants.MOUSEEVENTF_LEFTUP,
-            NativeConstants.MOUSEEVENTF_RIGHTUP,
-            NativeConstants.MOUSEEVENTF_MIDDLEUP
-        ];
-        foreach (var flag in mouseUpFlags)
+        // 1. 実際に押下中として渡されたマウスボタンのみ Up を発行
+        if (pressedMouseButtons != null)
         {
-            inputs.Add(new NativeStructs.INPUT
+            foreach (var btn in pressedMouseButtons)
             {
-                type = NativeConstants.INPUT_MOUSE,
-                u = new NativeStructs.InputUnion
+                uint flag = btn switch
                 {
-                    mi = new NativeStructs.MOUSEINPUT
+                    MouseButton.Left => NativeConstants.MOUSEEVENTF_LEFTUP,
+                    MouseButton.Right => NativeConstants.MOUSEEVENTF_RIGHTUP,
+                    MouseButton.Middle => NativeConstants.MOUSEEVENTF_MIDDLEUP,
+                    MouseButton.XButton1 => NativeConstants.MOUSEEVENTF_XUP,
+                    MouseButton.XButton2 => NativeConstants.MOUSEEVENTF_XUP,
+                    _ => 0
+                };
+                if (flag != 0)
+                {
+                    inputs.Add(new NativeStructs.INPUT
                     {
-                        dwFlags = flag,
-                        dwExtraInfo = NativeConstants.SYNTHETIC_INPUT_MARKER
-                    }
+                        type = NativeConstants.INPUT_MOUSE,
+                        u = new NativeStructs.InputUnion
+                        {
+                            mi = new NativeStructs.MOUSEINPUT
+                            {
+                                dwFlags = flag,
+                                dwExtraInfo = NativeConstants.SYNTHETIC_INPUT_MARKER
+                            }
+                        }
+                    });
+                    DiagnosticCounters.IncrementSafetyReleaseMouseUp(btn);
                 }
-            });
+            }
         }
 
         // 2. 修飾キーの強制Up
@@ -202,6 +228,7 @@ public class InputSimulator : IInputSimulator
         foreach (var vk in modifiers)
         {
             inputs.Add(CreateKeyboardUpInput(vk));
+            DiagnosticCounters.IncrementSafetyReleaseKeyUp();
         }
 
         // 3. 追跡対象の押下キーの強制Up
@@ -210,6 +237,7 @@ public class InputSimulator : IInputSimulator
             foreach (var vk in pressedKeys)
             {
                 inputs.Add(CreateKeyboardUpInput(vk));
+                DiagnosticCounters.IncrementSafetyReleaseKeyUp();
             }
         }
 

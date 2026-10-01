@@ -35,8 +35,7 @@ public class MainViewModel : ObservableObject, IDisposable
     private bool _disposed;
     private readonly System.Windows.Threading.DispatcherTimer _diagTimer;
 
-    public string DiagnosticStatusText =>
-        $"Hook: {(IsRecording ? "ACTIVE" : "IDLE")} | Mouse: {DiagnosticCounters.MouseHookCallbackCount} | Kbd: {DiagnosticCounters.KeyboardHookCallbackCount} | Passed: {DiagnosticCounters.MouseFilterPassedCount + DiagnosticCounters.KeyboardFilterPassedCount} | Rejected: {DiagnosticCounters.MouseFilterRejectedCount + DiagnosticCounters.KeyboardFilterRejectedCount} | Recorded: {DiagnosticCounters.RecordedEventsCount}";
+    public string DiagnosticStatusText => DiagnosticCounters.GetLiveDiagnosticSummary(IsRecording, BypassFilter);
 
     public bool BypassFilter
     {
@@ -47,6 +46,7 @@ public class MainViewModel : ObservableObject, IDisposable
             {
                 _engine.WindowFilter.BypassFilter = value;
                 OnPropertyChanged(nameof(BypassFilter));
+                OnPropertyChanged(nameof(DiagnosticStatusText));
                 DiagnosticLogger.Log($"[MainViewModel] BypassFilter changed to: {value}");
             }
         }

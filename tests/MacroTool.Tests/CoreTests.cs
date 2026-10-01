@@ -99,6 +99,52 @@ public class CoreTests
     }
 
     [Fact]
+    public void SafetyManager_TracksMouseButtons_AndReleasesOnlyHeldButtons()
+    {
+        // Arrange
+        var spySimulator = new SpyInputSimulator();
+        var safety = new SafetyManager(spySimulator);
+
+        // 左クリック Down
+        safety.TrackEvent(MacroEvent.CreateMouseButton(MacroEventType.MouseDown, 100, 100, 200, MouseButton.Left));
+        Assert.Contains(MouseButton.Left, safety.GetHeldMouseButtons());
+        Assert.DoesNotContain(MouseButton.Right, safety.GetHeldMouseButtons());
+
+        // 左クリック Up
+        safety.TrackEvent(MacroEvent.CreateMouseButton(MacroEventType.MouseUp, 200, 100, 200, MouseButton.Left));
+        Assert.Empty(safety.GetHeldMouseButtons());
+
+        // 右クリックは一度も Down していない状態で解放
+        safety.ReleaseAllHeldInputs();
+
+        // Assert: 押下中ボタンがなかったため、ReleasedMouseButtons は空であること (RightUp は絶対に送信されない)
+        Assert.True(spySimulator.ReleaseAllCalled);
+        Assert.NotNull(spySimulator.ReleasedMouseButtons);
+        Assert.Empty(spySimulator.ReleasedMouseButtons);
+    }
+
+    [Fact]
+    public void SafetyManager_WhenDragInterrupted_ReleasesHeldMouseButton()
+    {
+        // Arrange
+        var spySimulator = new SpyInputSimulator();
+        var safety = new SafetyManager(spySimulator);
+
+        // 左クリック Down (ドラッグ開始) したが Up されないまま停止
+        safety.TrackEvent(MacroEvent.CreateMouseButton(MacroEventType.MouseDown, 100, 100, 200, MouseButton.Left));
+
+        // Act
+        safety.ReleaseAllHeldInputs();
+
+        // Assert: 押されたままだった Left のみが解放対象になり、Right は含まれないこと
+        Assert.True(spySimulator.ReleaseAllCalled);
+        Assert.NotNull(spySimulator.ReleasedMouseButtons);
+        Assert.Single(spySimulator.ReleasedMouseButtons);
+        Assert.Contains(MouseButton.Left, spySimulator.ReleasedMouseButtons);
+        Assert.DoesNotContain(MouseButton.Right, spySimulator.ReleasedMouseButtons);
+    }
+
+    [Fact]
     public async Task MacroPlayer_PlaysEventsInOrder_AndInvokesSafetyOnCancel()
     {
         // Arrange
@@ -132,21 +178,146 @@ public class CoreTests
         Assert.True(spySimulator.ReleaseAllCalled); // 終了時のセーフティクリーンアップ
     }
 
+    [Fact]
+    public async Task Playback_LeftClickOnly_NeverSendsRightClick()
+    {
+        // Arrange: 左クリック1回のみのマクロ (Test 1)
+        var spySimulator = new SpyInputSimulator();
+        var safety = new SafetyManager(spySimulator);
+        using var player = new MacroPlayer(spySimulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                MacroEvent.CreateMouseButton(MacroEventType.MouseDown, 10, 100, 200, MouseButton.Left),
+                MacroEvent.CreateMouseButton(MacroEventType.MouseUp, 50, 100, 200, MouseButton.Left)
+            }
+        };
+
+        // Act
+        await player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 10.0 }, CancellationToken.None);
+
+        // Assert: 左クリックのみ再生され、右クリックは Down/Up ともに 0 回
+        Assert.Equal(2, spySimulator.MouseButtonCalls.Count);
+        Assert.All(spySimulator.MouseButtonCalls, c => Assert.Equal(MouseButton.Left, c.button));
+        Assert.DoesNotContain(spySimulator.MouseButtonCalls, c => c.button == MouseButton.Right);
+
+        // SafetyRelease で右クリック Up が誤発行されていないこと
+        Assert.NotNull(spySimulator.ReleasedMouseButtons);
+        Assert.DoesNotContain(MouseButton.Right, spySimulator.ReleasedMouseButtons);
+    }
+
+    [Fact]
+    public async Task Playback_MouseMoveOnly_NeverSendsRightClick()
+    {
+        // Arrange: マウス移動のみのマクロ (Test 2)
+        var spySimulator = new SpyInputSimulator();
+        var safety = new SafetyManager(spySimulator);
+        using var player = new MacroPlayer(spySimulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                MacroEvent.CreateMouseMove(10, 100, 100),
+                MacroEvent.CreateMouseMove(20, 200, 200)
+            }
+        };
+
+        // Act
+        await player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 10.0 }, CancellationToken.None);
+
+        // Assert: マウスボタン操作は 0 回
+        Assert.Empty(spySimulator.MouseButtonCalls);
+        Assert.NotNull(spySimulator.ReleasedMouseButtons);
+        Assert.Empty(spySimulator.ReleasedMouseButtons);
+    }
+
+    [Fact]
+    public async Task Playback_KeyboardOnly_NeverSendsRightClick()
+    {
+        // Arrange: キーボード1文字のみのマクロ (Test 3)
+        var spySimulator = new SpyInputSimulator();
+        var safety = new SafetyManager(spySimulator);
+        using var player = new MacroPlayer(spySimulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                MacroEvent.CreateKeyEvent(MacroEventType.KeyDown, 10, 0x41, 0, false, "A"),
+                MacroEvent.CreateKeyEvent(MacroEventType.KeyUp, 20, 0x41, 0, false, "A")
+            }
+        };
+
+        // Act
+        await player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 10.0 }, CancellationToken.None);
+
+        // Assert: マウスボタン操作は 0 回、キーボードのみ
+        Assert.Empty(spySimulator.MouseButtonCalls);
+        Assert.Equal(2, spySimulator.KeyCalls.Count);
+        Assert.NotNull(spySimulator.ReleasedMouseButtons);
+        Assert.Empty(spySimulator.ReleasedMouseButtons);
+    }
+
+    [Fact]
+    public async Task Playback_WithRightClick_ExecutesExactlyRecordedRightClick_NoExtra()
+    {
+        // Arrange: 正しい右クリック1回を含むマクロ (Test 4 & 要件13)
+        var spySimulator = new SpyInputSimulator();
+        var safety = new SafetyManager(spySimulator);
+        using var player = new MacroPlayer(spySimulator, safety);
+
+        var script = new MacroScript
+        {
+            Events = new List<MacroEvent>
+            {
+                MacroEvent.CreateMouseButton(MacroEventType.MouseDown, 10, 300, 400, MouseButton.Right),
+                MacroEvent.CreateMouseButton(MacroEventType.MouseUp, 50, 300, 400, MouseButton.Right)
+            }
+        };
+
+        // Act
+        await player.PlayAsync(script, new PlaybackSettings { RepeatCount = 1, SpeedMultiplier = 10.0 }, CancellationToken.None);
+
+        // Assert: 記録された右クリック Down と Up の計 2 回のみ
+        Assert.Equal(2, spySimulator.MouseButtonCalls.Count);
+        Assert.Equal((MouseButton.Right, true, 300, 400), spySimulator.MouseButtonCalls[0]);
+        Assert.Equal((MouseButton.Right, false, 300, 400), spySimulator.MouseButtonCalls[1]);
+
+        // 再生終了時、すでに Up 済みなので余計な右クリック解放は 0 件
+        Assert.NotNull(spySimulator.ReleasedMouseButtons);
+        Assert.Empty(spySimulator.ReleasedMouseButtons);
+    }
+
     private class SpyInputSimulator : IInputSimulator
     {
         public List<(int x, int y)> MouseMoveCalls { get; } = new();
+        public List<(MouseButton button, bool isDown, int x, int y)> MouseButtonCalls { get; } = new();
+        public List<(int vk, int scan, bool ext, bool isDown)> KeyCalls { get; } = new();
         public bool ReleaseAllCalled { get; private set; }
         public List<int>? ReleasedKeys { get; private set; }
+        public List<MouseButton>? ReleasedMouseButtons { get; private set; }
 
         public void SendMouseMove(int x, int y) => MouseMoveCalls.Add((x, y));
-        public void SendMouseButton(MouseButton button, bool isDown, int x, int y) { }
+        public void SendMouseButton(MouseButton button, bool isDown, int x, int y) =>
+            MouseButtonCalls.Add((button, isDown, x, y));
         public void SendMouseWheel(int x, int y, int wheelDelta) { }
-        public void SendKeyboard(int virtualKey, int scanCode, bool isExtendedKey, bool isDown) { }
+        public void SendKeyboard(int virtualKey, int scanCode, bool isExtendedKey, bool isDown) =>
+            KeyCalls.Add((virtualKey, scanCode, isExtendedKey, isDown));
 
         public void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys = null)
         {
             ReleaseAllCalled = true;
             ReleasedKeys = pressedKeys?.ToList();
+        }
+
+        public void ReleaseAllHeldInputs(IEnumerable<int>? pressedKeys, IEnumerable<MouseButton>? pressedMouseButtons)
+        {
+            ReleaseAllCalled = true;
+            ReleasedKeys = pressedKeys?.ToList();
+            ReleasedMouseButtons = pressedMouseButtons?.ToList();
         }
     }
 }

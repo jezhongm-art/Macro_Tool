@@ -59,6 +59,8 @@ public class MacroPlayer : IMacroPlayer
         {
             _timer.BeginPeriod();
             _safetyManager.Reset();
+            DiagnosticCounters.ResetPlaybackCounters();
+            DiagnosticLogger.Log($"[MacroPlayer] PlayAsync started. TotalEvents={script.Events.Count}, Repeat={settings.RepeatCount}, Speed={settings.SpeedMultiplier}");
 
             while (!ct.IsCancellationRequested)
             {
@@ -94,6 +96,7 @@ public class MacroPlayer : IMacroPlayer
             // いかなる終了・例外時にも、必ず全押下キー・ボタンを安全に解放しタイマーを解除
             _safetyManager.ReleaseAllHeldInputs();
             _timer.EndPeriod();
+            DiagnosticLogger.Log($"[MacroPlayer] Playback finished/terminated. Summary:\n{DiagnosticCounters.GetSummary()}");
 
             lock (_lock)
             {
