@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "alzzbhpcQhM=",
+  "dgSpecHash": "GQDIRBUPx0s=",
   "success": true,
   "projectFilePath": "C:\\Users\\it252095.TSITCL\\Desktop\\Project\\Macro_Tool\\src\\MacroTool\\MacroTool.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\it252095.TSITCL\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\8.0.31\\microsoft.netcore.app.runtime.win-x64.8.0.31.nupkg.sha512",
+    "C:\\Users\\it252095.TSITCL\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\8.0.31\\microsoft.windowsdesktop.app.runtime.win-x64.8.0.31.nupkg.sha512",
+    "C:\\Users\\it252095.TSITCL\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\8.0.31\\microsoft.aspnetcore.app.runtime.win-x64.8.0.31.nupkg.sha512"
+  ],
   "logs": []
 }
