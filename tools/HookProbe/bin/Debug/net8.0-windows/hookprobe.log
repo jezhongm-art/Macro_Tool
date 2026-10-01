@@ -1,0 +1,59 @@
+=== HookProbe Log Started 2026/10/01 10:54:15 ===
+[2026-10-01 10:54:15.816] HookProbe starting...
+[2026-10-01 10:54:15.826] Main Thread Desktop: handle=0xD4, name='Default'
+[2026-10-01 10:54:15.834] Input Desktop: handle=0x35C, name='Default', err=0
+[2026-10-01 10:54:15.848] [HookThread] Initial TID=24796, Desktop=0xD4 ('Default')
+[2026-10-01 10:54:15.852] [HookThread] OpenInputDesktop: handle=0x388 ('Default'), err=0
+[2026-10-01 10:54:15.857] [HookThread] SetThreadDesktop: ok=False, err=170, CurrentDesk='Default'
+[2026-10-01 10:54:15.867] [HookThread] Module=HookProbe.exe, hModule=0x7FF784820000
+[2026-10-01 10:54:15.873] [HookThread] WH_MOUSE_LL: hook=0x380A0D, err=0
+[2026-10-01 10:54:15.878] [HookThread] WH_KEYBOARD_LL: hook=0xD208A9, err=0
+[2026-10-01 10:54:15.883] [HookThread] Entering message loop...
+[2026-10-01 10:54:15.886] HookThread ready=True, MouseHookInstalled=True, KeyboardHookInstalled=True
+[2026-10-01 10:55:13.486] Stopping HookThread...
+[2026-10-01 10:55:13.498] [HookThread] Message loop break received: 0x0464
+[2026-10-01 10:55:13.508] [HookThread] Exited message loop
+[2026-10-01 10:55:13.517] [HookThread] Unhook Mouse: result=True
+[2026-10-01 10:55:13.523] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 10:55:13.541] 
+================================================================================
+                         HOOKPROBE FINAL TEST SUMMARY                           
+================================================================================
+【HookProbe】
+
+Mouse Hook:
+成功
+
+Keyboard Hook:
+成功
+
+Physical Mouse:
+1441
+
+Injected Mouse:
+0
+
+Physical Keyboard:
+79
+
+Injected Keyboard:
+0
+
+Hook Thread:
+正常
+
+Message Loop:
+正常
+
+Input Desktop:
+正常
+
+================================================================================
+Desktop Diagnostics:
+  Main Thread Desktop       : Default
+  OpenInputDesktop Name     : Default
+  Hook Thread Desktop       : Default
+  SetThreadDesktop Success  : False (Error=170)
+================================================================================
+Log File: C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\tools\HookProbe\bin\Debug\net8.0-windows\hookprobe.log
+

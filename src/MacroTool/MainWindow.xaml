@@ -149,12 +149,22 @@
 
                             <!-- 記録操作 -->
                             <TextBlock Text="記録 (Recording)" FontSize="11" Foreground="#64748B" Margin="0,0,0,4"/>
-                            <UniformGrid Columns="2" Margin="0,0,0,8">
+                            <UniformGrid Columns="2" Margin="0,0,0,6">
                                 <Button Command="{Binding StartRecordingCommand}" Content="● 記録開始"
                                         Background="#DC2626" Foreground="White" Margin="0,0,4,0"/>
                                 <Button Command="{Binding StopRecordingCommand}" Content="■ 記録停止"
                                         Background="#475569" Foreground="White" Margin="4,0,0,0"/>
                             </UniformGrid>
+
+                            <!-- リアルタイム診断カウンタ & フィルターバイパス (診断用) -->
+                            <Border Background="#F1F5F9" CornerRadius="4" Padding="8,6" Margin="0,0,0,8" BorderBrush="#CBD5E1" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="リアルタイム診断 (Diagnostics)" FontSize="10" FontWeight="Bold" Foreground="#475569" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding DiagnosticStatusText}" FontFamily="Consolas, monospace" FontSize="10" Foreground="#0F172A" TextWrapping="Wrap"/>
+                                    <CheckBox IsChecked="{Binding BypassFilter}" Content="自ウィンドウ除外を無効化 (Bypass Filter)"
+                                              FontSize="10" Foreground="#B91C1C" FontWeight="SemiBold" Margin="0,4,0,0" VerticalContentAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
 
                             <!-- 再生操作 (Pause / Resume 追加) -->
                             <TextBlock Text="再生 (Playback)" FontSize="11" Foreground="#64748B" Margin="0,0,0,4"/>

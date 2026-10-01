@@ -27,6 +27,7 @@ public class MacroEngine : IDisposable
 
     public MacroEngineState State => _state;
     public MacroSession Session => _session;
+    public IWindowFilter WindowFilter => _windowFilter;
 
     public MacroEngine(
         IMacroRecorder recorder,

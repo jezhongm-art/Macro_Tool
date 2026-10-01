@@ -30,19 +30,26 @@ public class WindowFilter : IWindowFilter
         if (BypassFilter)
         {
             DiagnosticCounters.IncrementMouseFilterPassed();
+            DiagnosticCounters.RecordFilterDecision(true, screenX, screenY, IntPtr.Zero, 0, IntPtr.Zero, 0, _currentProcessId, false, "BYPASS");
             return false;
         }
 
         var pt = new NativeStructs.POINT(screenX, screenY);
         IntPtr hwnd = NativeMethods.WindowFromPoint(pt);
+        IntPtr fgHwnd = NativeMethods.GetForegroundWindow();
+        NativeMethods.GetWindowThreadProcessId(fgHwnd, out uint fgPid);
+
         if (hwnd == IntPtr.Zero)
         {
             DiagnosticCounters.IncrementMouseFilterPassed();
+            DiagnosticCounters.RecordFilterDecision(true, screenX, screenY, IntPtr.Zero, 0, fgHwnd, fgPid, _currentProcessId, false, "WINDOW_FROM_POINT_ZERO");
             return false;
         }
 
         NativeMethods.GetWindowThreadProcessId(hwnd, out uint processId);
-        bool isSelf = processId == _currentProcessId;
+        bool isSelf = (processId == _currentProcessId);
+        string reason = isSelf ? "SELF_PID_MATCH" : "PASSED_EXTERNAL_PID";
+
         if (isSelf)
         {
             DiagnosticCounters.IncrementMouseFilterRejected();
@@ -51,6 +58,8 @@ public class WindowFilter : IWindowFilter
         {
             DiagnosticCounters.IncrementMouseFilterPassed();
         }
+
+        DiagnosticCounters.RecordFilterDecision(true, screenX, screenY, hwnd, processId, fgHwnd, fgPid, _currentProcessId, isSelf, reason);
         return isSelf;
     }
 
@@ -62,6 +71,7 @@ public class WindowFilter : IWindowFilter
         if (BypassFilter)
         {
             DiagnosticCounters.IncrementKeyboardFilterPassed();
+            DiagnosticCounters.RecordFilterDecision(false, 0, 0, IntPtr.Zero, 0, IntPtr.Zero, 0, _currentProcessId, false, "BYPASS");
             return false;
         }
 
@@ -69,11 +79,14 @@ public class WindowFilter : IWindowFilter
         if (hwnd == IntPtr.Zero)
         {
             DiagnosticCounters.IncrementKeyboardFilterPassed();
+            DiagnosticCounters.RecordFilterDecision(false, 0, 0, IntPtr.Zero, 0, IntPtr.Zero, 0, _currentProcessId, false, "FOREGROUND_ZERO");
             return false;
         }
 
         NativeMethods.GetWindowThreadProcessId(hwnd, out uint processId);
-        bool isSelf = processId == _currentProcessId;
+        bool isSelf = (processId == _currentProcessId);
+        string reason = isSelf ? "FOREGROUND_MATCH" : "PASSED_EXTERNAL_FOREGROUND";
+
         if (isSelf)
         {
             DiagnosticCounters.IncrementKeyboardFilterRejected();
@@ -82,6 +95,8 @@ public class WindowFilter : IWindowFilter
         {
             DiagnosticCounters.IncrementKeyboardFilterPassed();
         }
+
+        DiagnosticCounters.RecordFilterDecision(false, 0, 0, IntPtr.Zero, 0, hwnd, processId, _currentProcessId, isSelf, reason);
         return isSelf;
     }
 }

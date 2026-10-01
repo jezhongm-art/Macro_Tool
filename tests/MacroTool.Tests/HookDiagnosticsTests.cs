@@ -9,6 +9,37 @@ namespace MacroTool.Tests;
 
 public class HookDiagnosticsTests
 {
+    private readonly Xunit.Abstractions.ITestOutputHelper _output;
+
+    public HookDiagnosticsTests(Xunit.Abstractions.ITestOutputHelper output)
+    {
+        _output = output;
+    }
+
+    [Fact]
+    public void TestWindowFromPointAndForeground()
+    {
+        var filter = new WindowFilter();
+        var curPid = (uint)Environment.ProcessId;
+
+        // Foreground
+        IntPtr fgHwnd = NativeMethods.GetForegroundWindow();
+        NativeMethods.GetWindowThreadProcessId(fgHwnd, out uint fgPid);
+
+        // WindowFromPoint at (0, 0)
+        IntPtr ptHwnd0 = NativeMethods.WindowFromPoint(new NativeStructs.POINT(0, 0));
+        NativeMethods.GetWindowThreadProcessId(ptHwnd0, out uint ptPid0);
+
+        // WindowFromPoint at (500, 500)
+        IntPtr ptHwnd500 = NativeMethods.WindowFromPoint(new NativeStructs.POINT(500, 500));
+        NativeMethods.GetWindowThreadProcessId(ptHwnd500, out uint ptPid500);
+
+        bool isSelfFg = filter.IsSelfForeground();
+        bool isSelfPt0 = filter.IsSelfWindow(0, 0);
+
+        _output.WriteLine($"curPid={curPid}, fgHwnd=0x{fgHwnd:X}, fgPid={fgPid}, pt0Hwnd=0x{ptHwnd0:X}, pt0Pid={ptPid0}, pt500Hwnd=0x{ptHwnd500:X}, pt500Pid={ptPid500}, isSelfFg={isSelfFg}, isSelfPt0={isSelfPt0}");
+    }
+
     [Fact]
     public void TestHookRegistrationDirectly()
     {

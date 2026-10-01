@@ -31,6 +31,24 @@ public class MainViewModel : ObservableObject, IDisposable
     private string _currentMacroTitle = "未記録 / 未読込";
     private long _totalDurationMs;
     private bool _disposed;
+    private readonly System.Windows.Threading.DispatcherTimer _diagTimer;
+
+    public string DiagnosticStatusText =>
+        $"Hook: {(IsRecording ? "ACTIVE" : "IDLE")} | Mouse: {DiagnosticCounters.MouseHookCallbackCount} | Kbd: {DiagnosticCounters.KeyboardHookCallbackCount} | Passed: {DiagnosticCounters.MouseFilterPassedCount + DiagnosticCounters.KeyboardFilterPassedCount} | Rejected: {DiagnosticCounters.MouseFilterRejectedCount + DiagnosticCounters.KeyboardFilterRejectedCount} | Recorded: {DiagnosticCounters.RecordedEventsCount}";
+
+    public bool BypassFilter
+    {
+        get => _engine.WindowFilter.BypassFilter;
+        set
+        {
+            if (_engine.WindowFilter.BypassFilter != value)
+            {
+                _engine.WindowFilter.BypassFilter = value;
+                OnPropertyChanged(nameof(BypassFilter));
+                DiagnosticLogger.Log($"[MainViewModel] BypassFilter changed to: {value}");
+            }
+        }
+    }
 
     // イベント一覧 & 選択項目
     private MacroEventItemViewModel? _selectedEvent;
@@ -566,10 +584,27 @@ public class MainViewModel : ObservableObject, IDisposable
 
         // 初期状態でキー「A」を選択
         _editSelectedKey = AvailableKeys.FirstOrDefault(k => k.KeyName == "A");
+
+        _diagTimer = new System.Windows.Threading.DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(100)
+        };
+        _diagTimer.Tick += (s, e) => OnPropertyChanged(nameof(DiagnosticStatusText));
     }
 
     private void OnEngineStateChanged(MacroEngineState state)
     {
+        if (state == MacroEngineState.Recording)
+        {
+            _diagTimer.Start();
+        }
+        else
+        {
+            _diagTimer.Stop();
+            OnPropertyChanged(nameof(DiagnosticStatusText));
+        }
+
+        OnPropertyChanged(nameof(DiagnosticStatusText));
         OnPropertyChanged(nameof(CurrentState));
         OnPropertyChanged(nameof(IsIdle));
         OnPropertyChanged(nameof(IsRecording));
@@ -1026,6 +1061,7 @@ public class MainViewModel : ObservableObject, IDisposable
     {
         if (!_disposed)
         {
+            _diagTimer.Stop();
             _engine.Dispose();
             _disposed = true;
         }
