@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:MacroTool.ViewModels"
         mc:Ignorable="d"
-        Title="PC操作マクロツール (Macro Tool)" Height="700" Width="1000"
-        MinHeight="600" MinWidth="850"
+        Title="PC操作マクロツール (Macro Tool)" Height="750" Width="1050"
+        MinHeight="650" MinWidth="900"
         WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI, Meiryo UI" FontSize="13"
         Background="#F1F5F9">
@@ -57,6 +57,8 @@
             <Setter Property="Foreground" Value="#334155"/>
             <Setter Property="Margin" Value="0,0,0,8"/>
         </Style>
+
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </Window.Resources>
 
     <Grid Margin="14">
@@ -268,19 +270,33 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <!-- 右ペイン: マクロイベント一覧 (DataGrid) & イベント編集 (要件2, 3, 4) -->
+            <!-- 右ペイン: マクロイベント一覧 (DataGrid) & イベント編集 (要件1, 2, 3, 4, 6) -->
             <Border Grid.Column="1" Style="{StaticResource CardPanel}" Padding="10">
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/> <!-- ヘッダー情報 -->
+                        <RowDefinition Height="Auto"/> <!-- ヘッダー情報 & 移動・削除ツールバー -->
                         <RowDefinition Height="*"/>    <!-- DataGrid -->
-                        <RowDefinition Height="Auto"/> <!-- 選択イベント編集バー -->
+                        <RowDefinition Height="Auto"/> <!-- イベント編集・追加パネル -->
                     </Grid.RowDefinitions>
 
                     <Grid Grid.Row="0" Margin="2,0,2,8">
-                        <TextBlock Text="記録イベント一覧" FontWeight="Bold" FontSize="13" Foreground="#1E293B" VerticalAlignment="Center"/>
-                        <TextBlock HorizontalAlignment="Right" Foreground="#64748B" FontSize="11" VerticalAlignment="Center"
-                                   Text="※行を選択して待機時間の編集や個別削除が可能です"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="記録イベント一覧" FontWeight="Bold" FontSize="13" Foreground="#1E293B" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding RecordedEventCount, StringFormat=({0}件)}" Foreground="#64748B" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <!-- 移動・削除ツールバー (要件4) -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Command="{Binding MoveSelectedEventUpCommand}" Content="▲ 上へ"
+                                    Background="#475569" Foreground="White" Padding="8,4" Margin="0,0,4,0" ToolTip="選択したイベントを1つ上に移動"/>
+                            <Button Command="{Binding MoveSelectedEventDownCommand}" Content="▼ 下へ"
+                                    Background="#475569" Foreground="White" Padding="8,4" Margin="0,0,8,0" ToolTip="選択したイベントを1つ下に移動"/>
+                            <Button Command="{Binding DeleteSelectedEventCommand}" Content="🗑 削除"
+                                    Background="#DC2626" Foreground="White" Padding="8,4" ToolTip="選択したイベントを削除"/>
+                        </StackPanel>
                     </Grid>
 
                     <!-- DataGrid (UI仮想化により大量イベントでも軽快動作) -->
@@ -313,33 +329,109 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <!-- 選択イベント編集コントロール (要件3, 4) -->
-                    <Border Grid.Row="2" Background="#F8FAFC" CornerRadius="4" BorderBrush="#E2E8F0" BorderThickness="1"
-                            Padding="10,8" Margin="0,8,0,0">
+                    <!-- 選択イベント編集 & 新規イベント追加パネル (要件1, 2, 3, 6, 9) -->
+                    <Border Grid.Row="2" Background="#F8FAFC" CornerRadius="6" BorderBrush="#CBD5E1" BorderThickness="1"
+                            Padding="12,10" Margin="0,8,0,0">
                         <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/> <!-- タイトル & エラー表示 -->
+                                <RowDefinition Height="Auto"/> <!-- パラメータ入力フォーム -->
+                                <RowDefinition Height="Auto"/> <!-- アクションボタン行 -->
+                            </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Column="0" Text="選択中イベントの待機時間:" VerticalAlignment="Center"
-                                       Foreground="#475569" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                            <!-- タイトル & エラーメッセージ (要件9) -->
+                            <Grid Grid.Row="0" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding EditingTargetHeader}" FontWeight="Bold" FontSize="12" Foreground="#1E40AF" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding EditErrorMessage}" Foreground="#DC2626" FontWeight="SemiBold" FontSize="11"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
 
-                            <TextBox Grid.Column="1" Width="80" VerticalContentAlignment="Center"
-                                     Text="{Binding SelectedEventWaitMs, UpdateSourceTrigger=PropertyChanged}"
-                                     IsEnabled="{Binding HasSelectedEvent}" Margin="0,0,6,0"/>
+                            <!-- 入力フォームエリア -->
+                            <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                                <!-- 1段目: 操作種別 & 待機時間 -->
+                                <WrapPanel VerticalAlignment="Center" Margin="0,0,0,6">
+                                    <TextBlock Text="操作種別:" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,6,0"/>
+                                    <ComboBox ItemsSource="{Binding AvailableEventTypes}" SelectedItem="{Binding EditEventType}"
+                                              Width="120" VerticalContentAlignment="Center" Margin="0,0,14,0"/>
 
-                            <TextBlock Grid.Column="2" Text="ms" VerticalAlignment="Center" Foreground="#64748B" Margin="0,0,12,0"/>
+                                    <TextBlock Text="待機時間:" VerticalAlignment="Center" Foreground="#475569" Margin="0,0,6,0"/>
+                                    <TextBox Text="{Binding EditWaitMsText, UpdateSourceTrigger=PropertyChanged}"
+                                             Width="65" VerticalContentAlignment="Center" Margin="0,0,4,0"/>
+                                    <TextBlock Text="ms" VerticalAlignment="Center" Foreground="#64748B" Margin="0,0,14,0"/>
+                                </WrapPanel>
 
-                            <Button Grid.Column="3" HorizontalAlignment="Left"
-                                    Command="{Binding UpdateSelectedEventWaitMsCommand}" Content="✓ 待機時間を更新"
-                                    Background="#0284C7" Foreground="White" Padding="12,5"/>
+                                <!-- 2段目: マウス専用設定項目 (要件1) -->
+                                <Border Background="#EFF6FF" CornerRadius="4" Padding="8,6" Margin="0,0,0,4"
+                                        Visibility="{Binding IsMouseEditVisible, Converter={StaticResource BoolToVis}}">
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <TextBlock Text="X座標:" VerticalAlignment="Center" Foreground="#1E3A8A" Margin="0,0,4,0"/>
+                                        <TextBox Text="{Binding EditXText, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="55" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
 
-                            <Button Grid.Column="4" Command="{Binding DeleteSelectedEventCommand}" Content="🗑 選択イベントを削除"
-                                    Background="#DC2626" Foreground="White" Padding="12,5"/>
+                                        <TextBlock Text="Y座標:" VerticalAlignment="Center" Foreground="#1E3A8A" Margin="0,0,4,0"/>
+                                        <TextBox Text="{Binding EditYText, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="55" VerticalContentAlignment="Center" Margin="0,0,12,0"/>
+
+                                        <!-- ボタン選択 (MouseDown / MouseUp) -->
+                                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsButtonEditVisible, Converter={StaticResource BoolToVis}}" Margin="0,0,12,0">
+                                            <TextBlock Text="ボタン:" VerticalAlignment="Center" Foreground="#1E3A8A" Margin="0,0,4,0"/>
+                                            <ComboBox ItemsSource="{Binding AvailableMouseButtons}" SelectedItem="{Binding EditMouseButton}"
+                                                      Width="85" VerticalContentAlignment="Center"/>
+                                        </StackPanel>
+
+                                        <!-- ホイール量 (MouseWheel) -->
+                                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsWheelEditVisible, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="ホイール量:" VerticalAlignment="Center" Foreground="#1E3A8A" Margin="0,0,4,0"/>
+                                            <TextBox Text="{Binding EditWheelDeltaText, UpdateSourceTrigger=PropertyChanged}"
+                                                     Width="60" VerticalContentAlignment="Center" ToolTip="正: 上スクロール, 負: 下スクロール (標準120)"/>
+                                        </StackPanel>
+                                    </WrapPanel>
+                                </Border>
+
+                                <!-- 3段目: キーボード専用設定項目 (要件2) -->
+                                <Border Background="#F0FDF4" CornerRadius="4" Padding="8,6" Margin="0,0,0,4"
+                                        Visibility="{Binding IsKeyboardEditVisible, Converter={StaticResource BoolToVis}}">
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <TextBlock Text="対象キー:" VerticalAlignment="Center" Foreground="#14532D" Margin="0,0,6,0"/>
+                                        <ComboBox ItemsSource="{Binding AvailableKeys}" SelectedItem="{Binding EditSelectedKey}"
+                                                  DisplayMemberPath="DisplayName" Width="160" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+
+                                        <TextBlock Text="手入力/別名:" VerticalAlignment="Center" Foreground="#14532D" Margin="0,0,4,0"/>
+                                        <TextBox Text="{Binding EditKeyInputText, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="80" VerticalContentAlignment="Center" Margin="0,0,10,0"
+                                                 ToolTip="A, Enter, Space, F5, Ctrl, Up などを直接入力可能"/>
+
+                                        <TextBlock Text="{Binding EditSelectedKey, StringFormat=VK: 0x{0:X2}}" Foreground="#4B5563" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{Binding EditSelectedKey.ScanCode, StringFormat=Scan: {0}}" Foreground="#4B5563" FontSize="11" VerticalAlignment="Center"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- アクションボタン群 (要件3, 6) -->
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button Grid.Column="0" Command="{Binding ApplyEventEditCommand}" Content="✓ 選択イベントに変更を適用"
+                                        Background="#0284C7" Foreground="White" Padding="12,6" Margin="0,0,8,0"
+                                        ToolTip="選択中のイベントに現在の設定値を上書き反映します"/>
+
+                                <Button Grid.Column="1" Command="{Binding InsertNewEventCommand}" Content="＋ 新規イベントとして挿入"
+                                        Background="#059669" Foreground="White" Padding="12,6" Margin="0,0,8,0"
+                                        ToolTip="設定した値で新しいイベントを選択行の直後（未選択時は末尾）に挿入します"/>
+
+                                <Button Grid.Column="3" Command="{Binding ResetEditFieldsCommand}" Content="↺ リセット"
+                                        Background="#E2E8F0" Foreground="#475569" Padding="10,6"
+                                        ToolTip="選択中イベントの元の設定値に戻します"/>
+                            </Grid>
                         </Grid>
                     </Border>
                 </Grid>

@@ -7,6 +7,7 @@ using MacroTool.Common;
 using MacroTool.Models;
 using MacroTool.Services;
 using MacroTool.Services.Editing;
+using MacroTool.Services.Interop;
 using MacroTool.Services.Optimization;
 using MacroTool.Services.Playback;
 
@@ -35,12 +36,43 @@ public class MainViewModel : ObservableObject, IDisposable
     private MacroEventItemViewModel? _selectedEvent;
     private long _selectedEventWaitMs;
 
+    // イベント編集・追加用フィールド
+    private MacroEventType _editEventType = MacroEventType.MouseMove;
+    private string _editWaitMsText = "100";
+    private string _editXText = "0";
+    private string _editYText = "0";
+    private MouseButton _editMouseButton = MouseButton.Left;
+    private string _editWheelDeltaText = "120";
+    private KeyOptionItem? _editSelectedKey;
+    private string _editKeyInputText = "A";
+    private string _editErrorMessage = string.Empty;
+    private string _editingTargetHeader = "イベント未選択";
+
     // マウス間引き設定
     private int _thinningDistance = 3;
     private bool _protectDrag = true;
 
     public MacroEngine Engine => _engine;
     public ObservableCollection<MacroEventItemViewModel> MacroEvents { get; } = new();
+
+    public IReadOnlyList<KeyOptionItem> AvailableKeys => KeyboardHelper.SupportedKeys;
+    public IReadOnlyList<MacroEventType> AvailableEventTypes { get; } =
+    [
+        MacroEventType.MouseMove,
+        MacroEventType.MouseDown,
+        MacroEventType.MouseUp,
+        MacroEventType.MouseWheel,
+        MacroEventType.KeyDown,
+        MacroEventType.KeyUp
+    ];
+    public IReadOnlyList<MouseButton> AvailableMouseButtons { get; } =
+    [
+        MouseButton.Left,
+        MouseButton.Right,
+        MouseButton.Middle,
+        MouseButton.XButton1,
+        MouseButton.XButton2
+    ];
 
     public string StatusMessage
     {
@@ -184,23 +216,188 @@ public class MainViewModel : ObservableObject, IDisposable
             if (SetProperty(ref _selectedEvent, value))
             {
                 OnPropertyChanged(nameof(HasSelectedEvent));
+                OnPropertyChanged(nameof(CanMoveUp));
+                OnPropertyChanged(nameof(CanMoveDown));
+
                 if (_selectedEvent != null)
                 {
                     SelectedEventWaitMs = _selectedEvent.WaitMs;
                 }
+
+                LoadSelectedEventToEditor(_selectedEvent);
+
                 DeleteSelectedEventCommand.RaiseCanExecuteChanged();
                 UpdateSelectedEventWaitMsCommand.RaiseCanExecuteChanged();
+                MoveSelectedEventUpCommand.RaiseCanExecuteChanged();
+                MoveSelectedEventDownCommand.RaiseCanExecuteChanged();
+                ApplyEventEditCommand.RaiseCanExecuteChanged();
+                InsertNewEventCommand.RaiseCanExecuteChanged();
             }
         }
     }
 
     public bool HasSelectedEvent => _selectedEvent != null;
+    public bool CanMoveUp => IsIdle && HasMacro && SelectedEvent != null && SelectedEvent.Index > 1;
+    public bool CanMoveDown => IsIdle && HasMacro && SelectedEvent != null && SelectedEvent.Index < MacroEvents.Count;
 
     public long SelectedEventWaitMs
     {
         get => _selectedEventWaitMs;
         set => SetProperty(ref _selectedEventWaitMs, value);
     }
+
+    // 編集パネル用プロパティ
+    public string EditingTargetHeader
+    {
+        get => _editingTargetHeader;
+        set => SetProperty(ref _editingTargetHeader, value);
+    }
+
+    public MacroEventType EditEventType
+    {
+        get => _editEventType;
+        set
+        {
+            if (SetProperty(ref _editEventType, value))
+            {
+                OnPropertyChanged(nameof(IsMouseEditVisible));
+                OnPropertyChanged(nameof(IsButtonEditVisible));
+                OnPropertyChanged(nameof(IsWheelEditVisible));
+                OnPropertyChanged(nameof(IsKeyboardEditVisible));
+                ValidateEditorInputs(out _, out _, out _, out _, out _);
+                ApplyEventEditCommand.RaiseCanExecuteChanged();
+                InsertNewEventCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public string EditWaitMsText
+    {
+        get => _editWaitMsText;
+        set
+        {
+            if (SetProperty(ref _editWaitMsText, value))
+            {
+                ValidateEditorInputs(out _, out _, out _, out _, out _);
+                ApplyEventEditCommand.RaiseCanExecuteChanged();
+                InsertNewEventCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public string EditXText
+    {
+        get => _editXText;
+        set
+        {
+            if (SetProperty(ref _editXText, value))
+            {
+                ValidateEditorInputs(out _, out _, out _, out _, out _);
+                ApplyEventEditCommand.RaiseCanExecuteChanged();
+                InsertNewEventCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public string EditYText
+    {
+        get => _editYText;
+        set
+        {
+            if (SetProperty(ref _editYText, value))
+            {
+                ValidateEditorInputs(out _, out _, out _, out _, out _);
+                ApplyEventEditCommand.RaiseCanExecuteChanged();
+                InsertNewEventCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public MouseButton EditMouseButton
+    {
+        get => _editMouseButton;
+        set => SetProperty(ref _editMouseButton, value);
+    }
+
+    public string EditWheelDeltaText
+    {
+        get => _editWheelDeltaText;
+        set
+        {
+            if (SetProperty(ref _editWheelDeltaText, value))
+            {
+                ValidateEditorInputs(out _, out _, out _, out _, out _);
+                ApplyEventEditCommand.RaiseCanExecuteChanged();
+                InsertNewEventCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public KeyOptionItem? EditSelectedKey
+    {
+        get => _editSelectedKey;
+        set
+        {
+            if (SetProperty(ref _editSelectedKey, value))
+            {
+                if (value != null)
+                {
+                    _editKeyInputText = value.KeyName;
+                    OnPropertyChanged(nameof(EditKeyInputText));
+                }
+                ValidateEditorInputs(out _, out _, out _, out _, out _);
+                ApplyEventEditCommand.RaiseCanExecuteChanged();
+                InsertNewEventCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public string EditKeyInputText
+    {
+        get => _editKeyInputText;
+        set
+        {
+            if (SetProperty(ref _editKeyInputText, value))
+            {
+                // 対応するKeyOptionItemがあれば同期
+                var matched = AvailableKeys.FirstOrDefault(k => string.Equals(k.KeyName, value, StringComparison.OrdinalIgnoreCase));
+                if (matched != null && _editSelectedKey != matched)
+                {
+                    _editSelectedKey = matched;
+                    OnPropertyChanged(nameof(EditSelectedKey));
+                }
+                ValidateEditorInputs(out _, out _, out _, out _, out _);
+                ApplyEventEditCommand.RaiseCanExecuteChanged();
+                InsertNewEventCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    public string EditErrorMessage
+    {
+        get => _editErrorMessage;
+        set
+        {
+            if (SetProperty(ref _editErrorMessage, value))
+            {
+                OnPropertyChanged(nameof(HasEditError));
+            }
+        }
+    }
+
+    public bool HasEditError => !string.IsNullOrEmpty(_editErrorMessage);
+
+    public bool IsMouseEditVisible =>
+        EditEventType is MacroEventType.MouseMove or MacroEventType.MouseDown or MacroEventType.MouseUp or MacroEventType.MouseWheel;
+
+    public bool IsButtonEditVisible =>
+        EditEventType is MacroEventType.MouseDown or MacroEventType.MouseUp;
+
+    public bool IsWheelEditVisible =>
+        EditEventType is MacroEventType.MouseWheel;
+
+    public bool IsKeyboardEditVisible =>
+        EditEventType is MacroEventType.KeyDown or MacroEventType.KeyUp;
 
     public int ThinningDistance
     {
@@ -229,6 +426,11 @@ public class MainViewModel : ObservableObject, IDisposable
     public RelayCommand StopPlaybackCommand { get; }
     public RelayCommand DeleteSelectedEventCommand { get; }
     public RelayCommand UpdateSelectedEventWaitMsCommand { get; }
+    public RelayCommand MoveSelectedEventUpCommand { get; }
+    public RelayCommand MoveSelectedEventDownCommand { get; }
+    public RelayCommand ApplyEventEditCommand { get; }
+    public RelayCommand InsertNewEventCommand { get; }
+    public RelayCommand ResetEditFieldsCommand { get; }
     public RelayCommand ThinMouseMovesCommand { get; }
     public AsyncRelayCommand SaveMacroCommand { get; }
     public AsyncRelayCommand LoadMacroCommand { get; }
@@ -305,6 +507,31 @@ public class MainViewModel : ObservableObject, IDisposable
             () => IsIdle && HasMacro && SelectedEvent != null && SelectedEventWaitMs >= 0
         );
 
+        MoveSelectedEventUpCommand = new RelayCommand(
+            MoveSelectedEventUp,
+            () => CanMoveUp
+        );
+
+        MoveSelectedEventDownCommand = new RelayCommand(
+            MoveSelectedEventDown,
+            () => CanMoveDown
+        );
+
+        ApplyEventEditCommand = new RelayCommand(
+            ApplyEventEdit,
+            () => IsIdle && HasMacro && SelectedEvent != null && !HasEditError
+        );
+
+        InsertNewEventCommand = new RelayCommand(
+            InsertNewEvent,
+            () => IsIdle && HasMacro && !HasEditError
+        );
+
+        ResetEditFieldsCommand = new RelayCommand(
+            ResetEditFields,
+            () => IsIdle && HasMacro && SelectedEvent != null
+        );
+
         ThinMouseMovesCommand = new RelayCommand(
             ThinMouseMoves,
             () => IsIdle && HasMacro
@@ -328,6 +555,9 @@ public class MainViewModel : ObservableObject, IDisposable
             },
             () => IsIdle && HasMacro
         );
+
+        // 初期状態でキー「A」を選択
+        _editSelectedKey = AvailableKeys.FirstOrDefault(k => k.KeyName == "A");
     }
 
     private void OnEngineStateChanged(MacroEngineState state)
@@ -339,6 +569,8 @@ public class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(IsPaused));
         OnPropertyChanged(nameof(LoopProgressText));
         OnPropertyChanged(nameof(EventProgressText));
+        OnPropertyChanged(nameof(CanMoveUp));
+        OnPropertyChanged(nameof(CanMoveDown));
 
         StartRecordingCommand.RaiseCanExecuteChanged();
         StopRecordingCommand.RaiseCanExecuteChanged();
@@ -348,6 +580,11 @@ public class MainViewModel : ObservableObject, IDisposable
         StopPlaybackCommand.RaiseCanExecuteChanged();
         DeleteSelectedEventCommand.RaiseCanExecuteChanged();
         UpdateSelectedEventWaitMsCommand.RaiseCanExecuteChanged();
+        MoveSelectedEventUpCommand.RaiseCanExecuteChanged();
+        MoveSelectedEventDownCommand.RaiseCanExecuteChanged();
+        ApplyEventEditCommand.RaiseCanExecuteChanged();
+        InsertNewEventCommand.RaiseCanExecuteChanged();
+        ResetEditFieldsCommand.RaiseCanExecuteChanged();
         ThinMouseMovesCommand.RaiseCanExecuteChanged();
         SaveMacroCommand.RaiseCanExecuteChanged();
         LoadMacroCommand.RaiseCanExecuteChanged();
@@ -380,6 +617,8 @@ public class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(HasMacro));
         OnPropertyChanged(nameof(LoopProgressText));
         OnPropertyChanged(nameof(EventProgressText));
+        OnPropertyChanged(nameof(CanMoveUp));
+        OnPropertyChanged(nameof(CanMoveDown));
 
         StartPlaybackCommand.RaiseCanExecuteChanged();
         SaveMacroCommand.RaiseCanExecuteChanged();
@@ -387,15 +626,23 @@ public class MainViewModel : ObservableObject, IDisposable
         ThinMouseMovesCommand.RaiseCanExecuteChanged();
         DeleteSelectedEventCommand.RaiseCanExecuteChanged();
         UpdateSelectedEventWaitMsCommand.RaiseCanExecuteChanged();
+        MoveSelectedEventUpCommand.RaiseCanExecuteChanged();
+        MoveSelectedEventDownCommand.RaiseCanExecuteChanged();
+        ApplyEventEditCommand.RaiseCanExecuteChanged();
+        InsertNewEventCommand.RaiseCanExecuteChanged();
+        ResetEditFieldsCommand.RaiseCanExecuteChanged();
     }
 
-    public void RefreshEventList()
+    public void RefreshEventList(int? selectIndex = null)
     {
+        int? targetIndex = selectIndex ?? (SelectedEvent != null ? SelectedEvent.Index - 1 : null);
+
         MacroEvents.Clear();
         var script = _engine.Session.CurrentScript;
         if (script == null || script.Events.Count == 0)
         {
             SelectedEvent = null;
+            LoadSelectedEventToEditor(null);
             return;
         }
 
@@ -410,6 +657,231 @@ public class MainViewModel : ObservableObject, IDisposable
 
         RecordedEventCount = script.Events.Count;
         TotalDurationMs = script.Metadata.TotalDurationMs;
+
+        if (targetIndex.HasValue && targetIndex.Value >= 0 && targetIndex.Value < MacroEvents.Count)
+        {
+            SelectedEvent = MacroEvents[targetIndex.Value];
+        }
+        else if (MacroEvents.Count > 0 && targetIndex.HasValue && targetIndex.Value >= MacroEvents.Count)
+        {
+            SelectedEvent = MacroEvents[^1];
+        }
+        else
+        {
+            SelectedEvent = null;
+            LoadSelectedEventToEditor(null);
+        }
+    }
+
+    public void LoadSelectedEventToEditor(MacroEventItemViewModel? item)
+    {
+        if (item == null)
+        {
+            EditingTargetHeader = "イベント未選択 (設定値を入力して「新規イベントとして挿入」が可能)";
+            EditErrorMessage = string.Empty;
+            return;
+        }
+
+        EditingTargetHeader = $"選択中: イベント #{item.Index} ({item.EventTypeDisplay})";
+        EditEventType = item.RawType;
+        EditWaitMsText = item.WaitMs.ToString();
+
+        if (item.Model.Mouse != null)
+        {
+            EditXText = item.Model.Mouse.X.ToString();
+            EditYText = item.Model.Mouse.Y.ToString();
+            EditMouseButton = item.Model.Mouse.Button != MouseButton.None ? item.Model.Mouse.Button : MouseButton.Left;
+            EditWheelDeltaText = item.Model.Mouse.WheelDelta != 0 ? item.Model.Mouse.WheelDelta.ToString() : "120";
+        }
+        else
+        {
+            EditXText = "0";
+            EditYText = "0";
+            EditMouseButton = MouseButton.Left;
+            EditWheelDeltaText = "120";
+        }
+
+        if (item.Model.Keyboard != null)
+        {
+            string keyName = item.Model.Keyboard.KeyName;
+            EditKeyInputText = keyName;
+            EditSelectedKey = AvailableKeys.FirstOrDefault(k => k.VirtualKey == item.Model.Keyboard.VirtualKey)
+                              ?? AvailableKeys.FirstOrDefault(k => string.Equals(k.KeyName, keyName, StringComparison.OrdinalIgnoreCase));
+        }
+        else
+        {
+            EditKeyInputText = "A";
+            EditSelectedKey = AvailableKeys.FirstOrDefault(k => k.KeyName == "A");
+        }
+
+        ValidateEditorInputs(out _, out _, out _, out _, out _);
+    }
+
+    public bool ValidateEditorInputs(out long waitMs, out int x, out int y, out int wheelDelta, out KeyboardEventData? keyData)
+    {
+        waitMs = 0;
+        x = 0;
+        y = 0;
+        wheelDelta = 0;
+        keyData = null;
+
+        // 待機時間バリデーション
+        if (!long.TryParse(EditWaitMsText, out waitMs) || waitMs < 0)
+        {
+            EditErrorMessage = "待機時間には 0 以上の整数 (ms) を入力してください。";
+            return false;
+        }
+
+        // マウス系バリデーション
+        if (IsMouseEditVisible)
+        {
+            if (!int.TryParse(EditXText, out x))
+            {
+                EditErrorMessage = "X座標には有効な整数を入力してください。";
+                return false;
+            }
+            if (!int.TryParse(EditYText, out y))
+            {
+                EditErrorMessage = "Y座標には有効な整数を入力してください。";
+                return false;
+            }
+
+            if (EditEventType == MacroEventType.MouseWheel)
+            {
+                if (!int.TryParse(EditWheelDeltaText, out wheelDelta) || wheelDelta == 0)
+                {
+                    EditErrorMessage = "ホイール量には 0 以外の整数 (例: 120, -120) を入力してください。";
+                    return false;
+                }
+            }
+        }
+
+        // キーボード系バリデーション
+        if (IsKeyboardEditVisible)
+        {
+            if (EditSelectedKey != null && string.Equals(EditSelectedKey.KeyName, EditKeyInputText, StringComparison.OrdinalIgnoreCase))
+            {
+                keyData = new KeyboardEventData(
+                    EditSelectedKey.VirtualKey,
+                    EditSelectedKey.ScanCode,
+                    EditSelectedKey.IsExtendedKey,
+                    EditSelectedKey.KeyName
+                );
+            }
+            else if (KeyboardHelper.TryResolveKey(EditKeyInputText, out var resolved))
+            {
+                keyData = resolved;
+            }
+            else
+            {
+                EditErrorMessage = $"無効なキーです: '{EditKeyInputText}'。一覧から選択するか有効なキー名を入力してください。";
+                return false;
+            }
+        }
+
+        EditErrorMessage = string.Empty;
+        return true;
+    }
+
+    private void ApplyEventEdit()
+    {
+        var script = _engine.Session.CurrentScript;
+        if (script == null || SelectedEvent == null) return;
+        if (!ValidateEditorInputs(out long waitMs, out int x, out int y, out int wheelDelta, out var keyData)) return;
+
+        int index = SelectedEvent.Index - 1;
+
+        if (IsMouseEditVisible)
+        {
+            var btn = IsButtonEditVisible ? EditMouseButton : MouseButton.None;
+            var wheel = IsWheelEditVisible ? wheelDelta : 0;
+            _editService.UpdateMouseEvent(script, index, EditEventType, x, y, btn, wheel);
+        }
+        else if (IsKeyboardEditVisible && keyData != null)
+        {
+            _editService.UpdateKeyboardEvent(script, index, EditEventType, keyData.VirtualKey, keyData.ScanCode, keyData.IsExtendedKey, keyData.KeyName);
+        }
+
+        // 待機時間の更新
+        _editService.UpdateEventWaitMs(script, index, waitMs);
+
+        RefreshEventList(index);
+        StatusMessage = $"イベント #{index + 1} の内容を更新しました。";
+    }
+
+    private void InsertNewEvent()
+    {
+        var script = _engine.Session.CurrentScript;
+        if (script == null) return;
+        if (!ValidateEditorInputs(out long waitMs, out int x, out int y, out int wheelDelta, out var keyData)) return;
+
+        int insertIndex = SelectedEvent != null ? SelectedEvent.Index : script.Events.Count;
+
+        MacroEvent newEvent;
+        if (IsMouseEditVisible)
+        {
+            var btn = IsButtonEditVisible ? EditMouseButton : MouseButton.None;
+            var wheel = IsWheelEditVisible ? wheelDelta : 0;
+            newEvent = new MacroEvent
+            {
+                Type = EditEventType,
+                Mouse = new MouseEventData(x, y, btn, wheel)
+            };
+        }
+        else if (IsKeyboardEditVisible && keyData != null)
+        {
+            newEvent = new MacroEvent
+            {
+                Type = EditEventType,
+                Keyboard = keyData
+            };
+        }
+        else
+        {
+            return;
+        }
+
+        if (_editService.InsertEvent(script, insertIndex, newEvent, waitMs))
+        {
+            RefreshEventList(insertIndex);
+            StatusMessage = $"位置 #{insertIndex + 1} に新しいイベントを挿入しました。";
+        }
+    }
+
+    private void MoveSelectedEventUp()
+    {
+        var script = _engine.Session.CurrentScript;
+        if (script == null || SelectedEvent == null) return;
+
+        int index = SelectedEvent.Index - 1;
+        if (index <= 0) return;
+
+        if (_editService.MoveEventUp(script, index))
+        {
+            RefreshEventList(index - 1);
+            StatusMessage = $"イベント #{index + 1} を上へ移動しました (現在: #{index})。";
+        }
+    }
+
+    private void MoveSelectedEventDown()
+    {
+        var script = _engine.Session.CurrentScript;
+        if (script == null || SelectedEvent == null) return;
+
+        int index = SelectedEvent.Index - 1;
+        if (index >= script.Events.Count - 1) return;
+
+        if (_editService.MoveEventDown(script, index))
+        {
+            RefreshEventList(index + 1);
+            StatusMessage = $"イベント #{index + 1} を下へ移動しました (現在: #{index + 2})。";
+        }
+    }
+
+    private void ResetEditFields()
+    {
+        LoadSelectedEventToEditor(SelectedEvent);
+        StatusMessage = "編集フィールドを選択中のイベント値にリセットしました。";
     }
 
     private void DeleteSelectedEvent()
