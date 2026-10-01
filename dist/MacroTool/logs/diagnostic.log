@@ -1,0 +1,50 @@
+[2026-10-01 10:38:33.632] [TID:1] [MainViewModel] StartRecordingCommand executed
+[2026-10-01 10:38:33.662] [TID:1] [MacroEngine] StartRecording requested. Current State=Idle
+[2026-10-01 10:38:33.669] [TID:1] [MacroRecorder] Recording started
+[2026-10-01 10:38:33.675] [TID:1] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 10:38:33.683] [TID:6] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:38:33.693] [TID:6] [HookThread] OpenInputDesktop: handle=0xAA4, err=0
+[2026-10-01 10:38:33.701] [TID:6] [HookThread] SetThreadDesktop: ok=True, err=0
+[2026-10-01 10:38:33.719] [TID:6] [HookThread] After SetThreadDesktop GetCursorPos: ok=True, pt=(1265,595), err=0
+[2026-10-01 10:38:33.731] [TID:6] [HookThread] Thread started. TID=15144, Module=MacroTool.exe, hModule=140703022907392
+[2026-10-01 10:38:33.739] [TID:6] [HookThread] WH_MOUSE_LL installed: hook=68361, lastError=0
+[2026-10-01 10:38:33.752] [TID:6] [HookThread] WH_KEYBOARD_LL installed: hook=68363, lastError=0
+[2026-10-01 10:38:33.764] [TID:6] [HookThread] Entering message loop
+[2026-10-01 10:38:33.773] [TID:1] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 10:38:33.782] [TID:1] [MacroEngine] StartRecording finished
+[2026-10-01 10:38:39.652] [TID:1] [MainViewModel] StopRecordingCommand executed
+[2026-10-01 10:38:39.660] [TID:1] [MacroEngine] StopRecording requested. Current State=Recording
+[2026-10-01 10:38:39.667] [TID:1] [HookManager] StopHooks requested
+[2026-10-01 10:38:39.676] [TID:6] [HookThread] Break message received: 0x0464
+[2026-10-01 10:38:39.683] [TID:6] [HookThread] Exited message loop
+[2026-10-01 10:38:39.694] [TID:6] [HookThread] Unhook Mouse: result=True
+[2026-10-01 10:38:39.700] [TID:6] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 10:38:39.709] [TID:1] [HookManager] HookThread joined: True
+[2026-10-01 10:38:39.716] [TID:1] [HookManager] StopHooks completed
+[2026-10-01 10:38:39.731] [TID:1] [MainViewModel] OnCurrentScriptChanged: script null? False, events count=106
+[2026-10-01 10:38:39.808] [TID:1] [MainViewModel] RefreshEventList completed: MacroEvents.Count=106
+[2026-10-01 10:38:39.826] [TID:1] [MacroEngine] StopRecording finished. Events=106. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      98
+Keyboard Hook Callback:   10
+Mouse Filter Passed:      96
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   10
+Keyboard Filter Rejected: 0
+Mouse Events Created:     98
+Keyboard Events Created:  10
+Recorder Received:        106
+Recorded Events:          106
+UI Events:                106
+Recording Stop:           1
+===================================
+[2026-10-01 10:38:43.682] [TID:1] [HookManager] StartHooks requested: captureMouse=False, captureKeyboard=False, monitorEmergency=True
+[2026-10-01 10:38:43.695] [TID:6] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:38:43.706] [TID:6] [HookThread] OpenInputDesktop: handle=0xAE4, err=0
+[2026-10-01 10:38:43.714] [TID:6] [HookThread] SetThreadDesktop: ok=True, err=0
+[2026-10-01 10:38:43.722] [TID:6] [HookThread] After SetThreadDesktop GetCursorPos: ok=True, pt=(1185,563), err=0
+[2026-10-01 10:38:43.737] [TID:6] [HookThread] Thread started. TID=10464, Module=MacroTool.exe, hModule=140703022907392
+[2026-10-01 10:38:43.747] [TID:6] [HookThread] WH_KEYBOARD_LL installed: hook=723729, lastError=0
+[2026-10-01 10:38:43.755] [TID:6] [HookThread] Entering message loop
+[2026-10-01 10:38:43.767] [TID:1] [HookManager] StartHooks completed: ready=True, isRunning=True

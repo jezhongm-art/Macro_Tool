@@ -1,1 +1,7 @@
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\dist\MacroTool\MacroTool.pdb
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\dist\MacroTool\D3DCompiler_47_cor3.dll
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\dist\MacroTool\PenImc_cor3.dll
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\dist\MacroTool\PresentationNative_cor3.dll
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\dist\MacroTool\vcruntime140_cor3.dll
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\dist\MacroTool\wpfgfx_cor3.dll
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\dist\MacroTool\MacroTool.exe

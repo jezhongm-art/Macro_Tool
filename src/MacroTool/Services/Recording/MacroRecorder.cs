@@ -39,6 +39,10 @@ public class MacroRecorder : IMacroRecorder
         {
             if (_isRecording) return;
 
+            DiagnosticCounters.Reset();
+            DiagnosticCounters.IncrementRecordingStart();
+            DiagnosticLogger.Log("[MacroRecorder] Recording started");
+
             _recordedEvents.Clear();
             _lastMouseX = int.MinValue;
             _lastMouseY = int.MinValue;
@@ -91,6 +95,7 @@ public class MacroRecorder : IMacroRecorder
             };
         }
 
+        DiagnosticCounters.IncrementRecordingStop();
         RecordingCompleted?.Invoke(script);
         return script;
     }
@@ -98,6 +103,8 @@ public class MacroRecorder : IMacroRecorder
     private void OnEventCaptured(MacroEvent rawEvent)
     {
         if (!_isRecording) return;
+
+        DiagnosticCounters.IncrementRecorderReceived();
 
         // 1. 自ツールウィンドウに対する入力は除外
         if (rawEvent.Mouse != null)
@@ -136,6 +143,7 @@ public class MacroRecorder : IMacroRecorder
             currentCount = _recordedEvents.Count;
         }
 
+        DiagnosticCounters.IncrementRecordedEvents();
         EventCountUpdated?.Invoke(currentCount);
     }
 

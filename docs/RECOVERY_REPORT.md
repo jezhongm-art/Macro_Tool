@@ -120,10 +120,11 @@ Macro_Tool/
 | 17 | **F12緊急停止** | **実装済み** | `EmergencyStopMonitor` (低レベルキーボードフック)、`MacroEngine.OnEmergencyStop`（PlayingおよびPausedの両方で即座に中断・全入力強制解放） |
 | 18 | **キー・マウス安全解放** | **実装済み** | `SafetyManager` による押下状態トラッキング、停止・一時停止・キャンセル・例外時の全キー/ボタン強制Up発行、単体テスト済 |
 | 19 | **マルチモニター対応** | **実装済み** | `InputSimulator.ToNormalizedVirtualCoords`（仮想スクリーン全域を 0〜65535 に正規化、`MOUSEEVENTF_VIRTUALDESK`）、単体テスト済 |
-| 20 | **PerMonitorV2 DPI対応** | **実装済み** | `app.manifest` で `PerMonitorV2` / `true/pm` 宣言、`MacroTool.csproj` で組み込み済み |
+| 20 | **PerMonia
+true/pm` 宣言、`MacroTool.csproj` で組み込み済み |
 
 ---
-
+a
 ## 5. 実装途中の機能
 
 | No. | 機能名 | 実装状態 | 現状と不足している点 |

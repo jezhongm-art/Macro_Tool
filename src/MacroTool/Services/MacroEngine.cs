@@ -71,21 +71,25 @@ public class MacroEngine : IDisposable
 
     public void StartRecording()
     {
+        DiagnosticLogger.Log($"[MacroEngine] StartRecording requested. Current State={_state}");
         if (_state != MacroEngineState.Idle) return;
 
         SetState(MacroEngineState.Recording);
         StatusMessageUpdated?.Invoke("記録中... (操作を記録しています)");
         _recorder.StartRecording();
+        DiagnosticLogger.Log("[MacroEngine] StartRecording finished");
     }
 
     public void StopRecording()
     {
+        DiagnosticLogger.Log($"[MacroEngine] StopRecording requested. Current State={_state}");
         if (_state != MacroEngineState.Recording) return;
 
         var script = _recorder.StopRecording();
         _session.CurrentScript = script;
         SetState(MacroEngineState.Idle);
         StatusMessageUpdated?.Invoke($"記録停止: {script.Events.Count} 件のイベントを記録しました ({script.Metadata.TotalDurationMs} ms)");
+        DiagnosticLogger.Log($"[MacroEngine] StopRecording finished. Events={script.Events.Count}. Summary:\n{DiagnosticCounters.GetSummary()}");
     }
 
     public async Task StartPlaybackAsync(PlaybackSettings settings)

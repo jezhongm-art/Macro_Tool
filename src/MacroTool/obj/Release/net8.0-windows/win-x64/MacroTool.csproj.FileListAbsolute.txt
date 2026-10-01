@@ -476,3 +476,6 @@ C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Release\ne
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Release\net8.0-windows\win-x64\refint\MacroTool.dll
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Release\net8.0-windows\win-x64\MacroTool.genruntimeconfig.cache
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Release\net8.0-windows\win-x64\ref\MacroTool.dll
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\bin\Release\net8.0-windows\win-x64\MacroTool.pdb
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Release\net8.0-windows\win-x64\MacroTool.sourcelink.json
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Release\net8.0-windows\win-x64\MacroTool.pdb

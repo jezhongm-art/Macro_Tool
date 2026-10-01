@@ -45,6 +45,7 @@ public class HookManager : IHookManager
         {
             if (_isRunning) return;
 
+            DiagnosticLogger.Log($"[HookManager] StartHooks requested: captureMouse={captureMouse}, captureKeyboard={captureKeyboard}, monitorEmergency={monitorEmergencyKey}");
             _captureMouse = captureMouse;
             _captureKeyboard = captureKeyboard;
             _monitorEmergencyKey = monitorEmergencyKey;
@@ -59,8 +60,9 @@ public class HookManager : IHookManager
             _hookThread.Start();
 
             // フックの登録完了を待機 (タイムアウト付き)
-            _readyEvent.Wait(TimeSpan.FromSeconds(3));
+            bool ready = _readyEvent.Wait(TimeSpan.FromSeconds(3));
             _isRunning = true;
+            DiagnosticLogger.Log($"[HookManager] StartHooks completed: ready={ready}, isRunning={_isRunning}");
         }
     }
 
@@ -70,6 +72,7 @@ public class HookManager : IHookManager
         {
             if (!_isRunning) return;
 
+            DiagnosticLogger.Log("[HookManager] StopHooks requested");
             if (_hookThreadId != 0)
             {
                 // 専用スレッドへ停止メッセージを送信
@@ -78,57 +81,105 @@ public class HookManager : IHookManager
 
             if (_hookThread != null && _hookThread.IsAlive)
             {
-                _hookThread.Join(TimeSpan.FromSeconds(2));
+                bool joined = _hookThread.Join(TimeSpan.FromSeconds(2));
+                DiagnosticLogger.Log($"[HookManager] HookThread joined: {joined}");
             }
 
             _hookThread = null;
             _hookThreadId = 0;
             _isRunning = false;
+            DiagnosticLogger.Log("[HookManager] StopHooks completed");
         }
     }
 
     private void HookThreadStart()
     {
-        _hookThreadId = NativeMethods.GetCurrentThreadId();
-        using var curProcess = Process.GetCurrentProcess();
-        using var curModule = curProcess.MainModule;
-        IntPtr hModule = NativeMethods.GetModuleHandle(curModule?.ModuleName);
-
-        if (_captureMouse)
+        IntPtr hInputDesk = IntPtr.Zero;
+        try
         {
-            _mouseProc = MouseHookCallback;
-            _mouseHook = NativeMethods.SetWindowsHookEx(NativeConstants.WH_MOUSE_LL, _mouseProc, hModule, 0);
+            _hookThreadId = NativeMethods.GetCurrentThreadId();
+            bool curPosOkInitial = NativeMethods.GetCursorPos(out var ptInitial);
+            int curPosErrInitial = Marshal.GetLastWin32Error();
+            DiagnosticLogger.Log($"[HookThread] Initial GetCursorPos: ok={curPosOkInitial}, pt=({ptInitial.x},{ptInitial.y}), err={curPosErrInitial}");
+
+            // Input Desktop への明示的アタッチ試行
+            hInputDesk = NativeMethods.OpenInputDesktop(0, false, 0x01FF);
+            int openErr = Marshal.GetLastWin32Error();
+            DiagnosticLogger.Log($"[HookThread] OpenInputDesktop: handle=0x{hInputDesk:X}, err={openErr}");
+
+            if (hInputDesk != IntPtr.Zero)
+            {
+                bool setDeskOk = NativeMethods.SetThreadDesktop(hInputDesk);
+                int setDeskErr = Marshal.GetLastWin32Error();
+                DiagnosticLogger.Log($"[HookThread] SetThreadDesktop: ok={setDeskOk}, err={setDeskErr}");
+
+                bool curPosOkAfter = NativeMethods.GetCursorPos(out var ptAfter);
+                int curPosErrAfter = Marshal.GetLastWin32Error();
+                DiagnosticLogger.Log($"[HookThread] After SetThreadDesktop GetCursorPos: ok={curPosOkAfter}, pt=({ptAfter.x},{ptAfter.y}), err={curPosErrAfter}");
+            }
+
+            using var curProcess = Process.GetCurrentProcess();
+            using var curModule = curProcess.MainModule;
+            string? modName = curModule?.ModuleName;
+            IntPtr hModule = NativeMethods.GetModuleHandle(modName);
+            DiagnosticLogger.Log($"[HookThread] Thread started. TID={_hookThreadId}, Module={modName}, hModule={hModule}");
+
+            if (_captureMouse)
+            {
+                _mouseProc = MouseHookCallback;
+                _mouseHook = NativeMethods.SetWindowsHookEx(NativeConstants.WH_MOUSE_LL, _mouseProc, hModule, 0);
+                int err = Marshal.GetLastWin32Error();
+                DiagnosticLogger.Log($"[HookThread] WH_MOUSE_LL installed: hook={_mouseHook}, lastError={err}");
+            }
+
+            if (_captureKeyboard || _monitorEmergencyKey)
+            {
+                _keyboardProc = KeyboardHookCallback;
+                _keyboardHook = NativeMethods.SetWindowsHookEx(NativeConstants.WH_KEYBOARD_LL, _keyboardProc, hModule, 0);
+                int err = Marshal.GetLastWin32Error();
+                DiagnosticLogger.Log($"[HookThread] WH_KEYBOARD_LL installed: hook={_keyboardHook}, lastError={err}");
+            }
+        }
+        catch (Exception ex)
+        {
+            DiagnosticLogger.Log($"[HookThread] Exception during hook setup: {ex}");
+        }
+        finally
+        {
+            _readyEvent.Set();
         }
 
-        if (_captureKeyboard || _monitorEmergencyKey)
-        {
-            _keyboardProc = KeyboardHookCallback;
-            _keyboardHook = NativeMethods.SetWindowsHookEx(NativeConstants.WH_KEYBOARD_LL, _keyboardProc, hModule, 0);
-        }
-
-        _readyEvent.Set();
-
+        DiagnosticLogger.Log("[HookThread] Entering message loop");
         // メッセージループを開始
         while (NativeMethods.GetMessage(out var msg, IntPtr.Zero, 0, 0))
         {
             if (msg.message == NativeConstants.WM_STOP_HOOK || msg.message == NativeConstants.WM_QUIT)
             {
+                DiagnosticLogger.Log($"[HookThread] Break message received: 0x{msg.message:X4}");
                 break;
             }
             NativeMethods.TranslateMessage(ref msg);
             NativeMethods.DispatchMessage(ref msg);
         }
+        DiagnosticLogger.Log("[HookThread] Exited message loop");
 
         // クリーンアップ
         if (_mouseHook != IntPtr.Zero)
         {
-            NativeMethods.UnhookWindowsHookEx(_mouseHook);
+            bool res = NativeMethods.UnhookWindowsHookEx(_mouseHook);
+            DiagnosticLogger.Log($"[HookThread] Unhook Mouse: result={res}");
             _mouseHook = IntPtr.Zero;
         }
         if (_keyboardHook != IntPtr.Zero)
         {
-            NativeMethods.UnhookWindowsHookEx(_keyboardHook);
+            bool res = NativeMethods.UnhookWindowsHookEx(_keyboardHook);
+            DiagnosticLogger.Log($"[HookThread] Unhook Keyboard: result={res}");
             _keyboardHook = IntPtr.Zero;
+        }
+        if (hInputDesk != IntPtr.Zero)
+        {
+            NativeMethods.CloseDesktop(hInputDesk);
+            hInputDesk = IntPtr.Zero;
         }
         _mouseProc = null;
         _keyboardProc = null;
@@ -143,6 +194,7 @@ public class HookManager : IHookManager
             // 自ツールが注入した合成入力は除外
             if (hookStruct.dwExtraInfo != NativeConstants.SYNTHETIC_INPUT_MARKER)
             {
+                DiagnosticCounters.IncrementMouseHookCallback();
                 ProcessMouseEvent((int)wParam, hookStruct);
             }
         }
@@ -197,6 +249,7 @@ public class HookManager : IHookManager
 
         if (macroEvent != null)
         {
+            DiagnosticCounters.IncrementMouseEventsCreated();
             EventCaptured?.Invoke(macroEvent);
         }
     }
@@ -210,6 +263,7 @@ public class HookManager : IHookManager
             // 自ツールが注入した合成入力は除外
             if (hookStruct.dwExtraInfo != NativeConstants.SYNTHETIC_INPUT_MARKER)
             {
+                DiagnosticCounters.IncrementKeyboardHookCallback();
                 int message = (int)wParam;
                 int vk = (int)hookStruct.vkCode;
 
@@ -249,6 +303,7 @@ public class HookManager : IHookManager
         bool isExtended = (hookStruct.flags & NativeConstants.KEYEVENTF_EXTENDEDKEY) != 0;
         string keyName = ((System.Windows.Input.Key)System.Windows.Input.KeyInterop.KeyFromVirtualKey(vk)).ToString();
 
+        DiagnosticCounters.IncrementKeyboardEventsCreated();
         var macroEvent = MacroEvent.CreateKeyEvent(type, 0, vk, scan, isExtended, keyName);
         EventCaptured?.Invoke(macroEvent);
     }

@@ -458,12 +458,20 @@ public class MainViewModel : ObservableObject, IDisposable
         _engine.Session.CurrentScriptChanged += OnCurrentScriptChanged;
 
         StartRecordingCommand = new RelayCommand(
-            () => _engine.StartRecording(),
+            () =>
+            {
+                DiagnosticLogger.Log("[MainViewModel] StartRecordingCommand executed");
+                _engine.StartRecording();
+            },
             () => IsIdle
         );
 
         StopRecordingCommand = new RelayCommand(
-            () => _engine.StopRecording(),
+            () =>
+            {
+                DiagnosticLogger.Log("[MainViewModel] StopRecordingCommand executed");
+                _engine.StopRecording();
+            },
             () => IsRecording
         );
 
@@ -593,6 +601,7 @@ public class MainViewModel : ObservableObject, IDisposable
 
     private void OnCurrentScriptChanged(MacroScript? script)
     {
+        DiagnosticLogger.Log($"[MainViewModel] OnCurrentScriptChanged: script null? {script == null}, events count={script?.Events.Count ?? 0}");
         if (script != null)
         {
             CurrentMacroTitle = script.Metadata.Title;
@@ -657,6 +666,8 @@ public class MainViewModel : ObservableObject, IDisposable
 
         RecordedEventCount = script.Events.Count;
         TotalDurationMs = script.Metadata.TotalDurationMs;
+        DiagnosticCounters.SetUIEvents(MacroEvents.Count);
+        DiagnosticLogger.Log($"[MainViewModel] RefreshEventList completed: MacroEvents.Count={MacroEvents.Count}");
 
         if (targetIndex.HasValue && targetIndex.Value >= 0 && targetIndex.Value < MacroEvents.Count)
         {

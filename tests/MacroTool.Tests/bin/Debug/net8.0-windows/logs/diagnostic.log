@@ -1,0 +1,81 @@
+[2026-10-01 10:13:10.442] [TID:16] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 10:13:10.460] [TID:28] [HookThread] Thread started. TID=21808, Module=testhost.exe, hModule=140698323976192
+[2026-10-01 10:13:10.464] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=12650559, lastError=0
+[2026-10-01 10:13:10.469] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=18810387, lastError=0
+[2026-10-01 10:13:10.474] [TID:28] [HookThread] Entering message loop
+[2026-10-01 10:13:10.481] [TID:16] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 10:13:10.598] [TID:16] [HookManager] StopHooks requested
+[2026-10-01 10:13:10.603] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 10:13:10.609] [TID:28] [HookThread] Exited message loop
+[2026-10-01 10:13:10.618] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 10:13:10.625] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 10:13:10.633] [TID:16] [HookManager] HookThread joined: True
+[2026-10-01 10:13:10.639] [TID:16] [HookManager] StopHooks completed
+[2026-10-01 10:25:18.292] [TID:20] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 10:25:18.304] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:25:18.313] [TID:28] [HookThread] OpenInputDesktop: handle=0x6D8, err=0
+[2026-10-01 10:25:18.320] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 10:25:18.331] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:25:18.337] [TID:28] [HookThread] Thread started. TID=18408, Module=testhost.exe, hModule=140698323976192
+[2026-10-01 10:25:18.343] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=16386115, lastError=0
+[2026-10-01 10:25:18.350] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=1771839, lastError=0
+[2026-10-01 10:25:18.359] [TID:28] [HookThread] Entering message loop
+[2026-10-01 10:25:18.365] [TID:20] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 10:25:18.471] [TID:20] [HookManager] StopHooks requested
+[2026-10-01 10:25:18.479] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 10:25:18.486] [TID:28] [HookThread] Exited message loop
+[2026-10-01 10:25:18.493] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 10:25:18.497] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 10:25:18.503] [TID:20] [HookManager] HookThread joined: True
+[2026-10-01 10:25:18.510] [TID:20] [HookManager] StopHooks completed
+[2026-10-01 10:34:14.164] [TID:17] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 10:34:14.176] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:34:14.184] [TID:28] [HookThread] OpenInputDesktop: handle=0x6C0, err=0
+[2026-10-01 10:34:14.193] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 10:34:14.203] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:34:14.209] [TID:28] [HookThread] Thread started. TID=24532, Module=testhost.exe, hModule=140698323976192
+[2026-10-01 10:34:14.216] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=40962075, lastError=0
+[2026-10-01 10:34:14.222] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=38865023, lastError=0
+[2026-10-01 10:34:14.230] [TID:28] [HookThread] Entering message loop
+[2026-10-01 10:34:14.237] [TID:17] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 10:34:14.345] [TID:17] [HookManager] StopHooks requested
+[2026-10-01 10:34:14.352] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 10:34:14.362] [TID:28] [HookThread] Exited message loop
+[2026-10-01 10:34:14.369] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 10:34:14.376] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 10:34:14.385] [TID:17] [HookManager] HookThread joined: True
+[2026-10-01 10:34:14.395] [TID:17] [HookManager] StopHooks completed
+[2026-10-01 10:36:16.159] [TID:16] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 10:36:16.172] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:36:16.185] [TID:28] [HookThread] OpenInputDesktop: handle=0x6D0, err=0
+[2026-10-01 10:36:16.192] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 10:36:16.198] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:36:16.205] [TID:28] [HookThread] Thread started. TID=3988, Module=testhost.exe, hModule=140698323976192
+[2026-10-01 10:36:16.214] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=854421, lastError=0
+[2026-10-01 10:36:16.221] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=526751, lastError=0
+[2026-10-01 10:36:16.228] [TID:28] [HookThread] Entering message loop
+[2026-10-01 10:36:16.235] [TID:16] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 10:36:16.346] [TID:16] [HookManager] StopHooks requested
+[2026-10-01 10:36:16.352] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 10:36:16.358] [TID:28] [HookThread] Exited message loop
+[2026-10-01 10:36:16.364] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 10:36:16.371] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 10:36:16.383] [TID:16] [HookManager] HookThread joined: True
+[2026-10-01 10:36:16.393] [TID:16] [HookManager] StopHooks completed
+[2026-10-01 10:39:58.269] [TID:16] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 10:39:58.286] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:39:58.301] [TID:28] [HookThread] OpenInputDesktop: handle=0x6C8, err=0
+[2026-10-01 10:39:58.315] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 10:39:58.333] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 10:39:58.352] [TID:28] [HookThread] Thread started. TID=6172, Module=testhost.exe, hModule=140698323976192
+[2026-10-01 10:39:58.370] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=985623, lastError=0
+[2026-10-01 10:39:58.381] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=789265, lastError=0
+[2026-10-01 10:39:58.389] [TID:28] [HookThread] Entering message loop
+[2026-10-01 10:39:58.394] [TID:16] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 10:39:58.502] [TID:16] [HookManager] StopHooks requested
+[2026-10-01 10:39:58.512] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 10:39:58.523] [TID:28] [HookThread] Exited message loop
+[2026-10-01 10:39:58.529] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 10:39:58.534] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 10:39:58.543] [TID:16] [HookManager] HookThread joined: True
+[2026-10-01 10:39:58.551] [TID:16] [HookManager] StopHooks completed
