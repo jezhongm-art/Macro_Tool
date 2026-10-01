@@ -1,3 +1,4 @@
+using System.IO;
 using MacroTool.Models;
 using MacroTool.Services.Interop;
 using MacroTool.Services.Playback;
@@ -14,6 +15,7 @@ public class MacroEngine : IDisposable
     private readonly MacroSession _session;
     private readonly IEmergencyStopMonitor _emergencyStopMonitor;
     private readonly IWindowFilter _windowFilter;
+    private readonly Services.Hotkeys.IGlobalHotkeyManager? _hotkeyManager;
 
     private MacroEngineState _state = MacroEngineState.Idle;
     private CancellationTokenSource? _playCts;
@@ -28,6 +30,7 @@ public class MacroEngine : IDisposable
     public MacroEngineState State => _state;
     public MacroSession Session => _session;
     public IWindowFilter WindowFilter => _windowFilter;
+    public Services.Hotkeys.IGlobalHotkeyManager? HotkeyManager => _hotkeyManager;
 
     public MacroEngine(
         IMacroRecorder recorder,
@@ -35,7 +38,8 @@ public class MacroEngine : IDisposable
         IMacroStorage storage,
         MacroSession session,
         IEmergencyStopMonitor emergencyStopMonitor,
-        IWindowFilter windowFilter)
+        IWindowFilter windowFilter,
+        Services.Hotkeys.IGlobalHotkeyManager? hotkeyManager = null)
     {
         _recorder = recorder ?? throw new ArgumentNullException(nameof(recorder));
         _player = player ?? throw new ArgumentNullException(nameof(player));
@@ -43,6 +47,7 @@ public class MacroEngine : IDisposable
         _session = session ?? throw new ArgumentNullException(nameof(session));
         _emergencyStopMonitor = emergencyStopMonitor ?? throw new ArgumentNullException(nameof(emergencyStopMonitor));
         _windowFilter = windowFilter ?? throw new ArgumentNullException(nameof(windowFilter));
+        _hotkeyManager = hotkeyManager;
 
         _recorder.EventCountUpdated += count => EventCountUpdated?.Invoke(count);
         _recorder.RecordingCompleted += OnRecordingCompleted;
@@ -53,12 +58,18 @@ public class MacroEngine : IDisposable
         _player.PlaybackCancelled += OnPlaybackCancelled;
 
         _emergencyStopMonitor.EmergencyStopTriggered += OnEmergencyStop;
+
+        if (_hotkeyManager != null)
+        {
+            _hotkeyManager.HotkeyTriggered += OnGlobalHotkeyTriggered;
+        }
     }
 
     public void SetWindowHandle(IntPtr hwnd)
     {
         _windowFilter.SetMainWindowHandle(hwnd);
         _emergencyStopMonitor.AttachWindow(hwnd);
+        _hotkeyManager?.AttachWindow(hwnd);
     }
 
     private void SetState(MacroEngineState newState)
@@ -198,10 +209,90 @@ public class MacroEngine : IDisposable
         StatusMessageUpdated?.Invoke($"読込完了: {script.Events.Count} 件のイベント ({filePath})");
     }
 
+    public async Task PlaySpecificMacroAsync(string filePath)
+    {
+        if (_state != MacroEngineState.Idle) return;
+        try
+        {
+            if (File.Exists(filePath))
+            {
+                await LoadAsync(filePath).ConfigureAwait(false);
+                await StartPlaybackAsync(new PlaybackSettings()).ConfigureAwait(false);
+            }
+            else
+            {
+                StatusMessageUpdated?.Invoke($"指定されたマクロファイルが見つかりません: {filePath}");
+            }
+        }
+        catch (Exception ex)
+        {
+            StatusMessageUpdated?.Invoke($"個別マクロ再生に失敗しました: {ex.Message}");
+        }
+    }
+
+    private async void OnGlobalHotkeyTriggered(Services.Hotkeys.HotkeyActionType action, string? macroPath)
+    {
+        DiagnosticLogger.Log($"[MacroEngine] Hotkey triggered: Action={action}, MacroPath={macroPath}, CurrentState={_state}");
+
+        switch (action)
+        {
+            case Services.Hotkeys.HotkeyActionType.StartRecording:
+                if (_state == MacroEngineState.Idle)
+                {
+                    StartRecording();
+                }
+                break;
+
+            case Services.Hotkeys.HotkeyActionType.StopRecording:
+                if (_state == MacroEngineState.Recording)
+                {
+                    StopRecording();
+                }
+                break;
+
+            case Services.Hotkeys.HotkeyActionType.StartPlayback:
+                if (_state == MacroEngineState.Idle)
+                {
+                    await StartPlaybackAsync(new PlaybackSettings()).ConfigureAwait(false);
+                }
+                break;
+
+            case Services.Hotkeys.HotkeyActionType.PauseResumePlayback:
+                if (_state == MacroEngineState.Playing)
+                {
+                    PausePlayback();
+                }
+                else if (_state == MacroEngineState.Paused)
+                {
+                    ResumePlayback();
+                }
+                break;
+
+            case Services.Hotkeys.HotkeyActionType.EmergencyStop:
+                if (_state == MacroEngineState.Playing || _state == MacroEngineState.Paused)
+                {
+                    OnEmergencyStop();
+                }
+                break;
+
+            case Services.Hotkeys.HotkeyActionType.PlaySpecificMacro:
+                if (_state == MacroEngineState.Idle && !string.IsNullOrEmpty(macroPath))
+                {
+                    await PlaySpecificMacroAsync(macroPath).ConfigureAwait(false);
+                }
+                break;
+        }
+    }
+
     public void Dispose()
     {
         if (!_disposed)
         {
+            if (_hotkeyManager != null)
+            {
+                _hotkeyManager.HotkeyTriggered -= OnGlobalHotkeyTriggered;
+                _hotkeyManager.Dispose();
+            }
             StopRecording();
             StopPlayback();
             _recorder.Dispose();

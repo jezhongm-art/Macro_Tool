@@ -96,3 +96,24 @@
 [2026-10-01 11:01:49.247] [TID:28] [HookThread] Unhook Keyboard: result=True
 [2026-10-01 11:01:49.252] [TID:17] [HookManager] HookThread joined: True
 [2026-10-01 11:01:49.258] [TID:17] [HookManager] StopHooks completed
+[2026-10-01 11:39:10.576] [TID:19] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 11:39:10.593] [TID:28] [HookThread] Initial GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 11:39:10.609] [TID:28] [HookThread] OpenInputDesktop: handle=0x6C4, err=0
+[2026-10-01 11:39:10.619] [TID:28] [HookThread] SetThreadDesktop: ok=False, err=170
+[2026-10-01 11:39:10.629] [TID:28] [HookThread] After SetThreadDesktop GetCursorPos: ok=False, pt=(0,0), err=5
+[2026-10-01 11:39:10.638] [TID:28] [HookThread] Thread started. TID=28408, Module=testhost.exe, hModule=140697829703680
+[2026-10-01 11:39:10.649] [TID:28] [HookThread] WH_MOUSE_LL installed: hook=43518193, lastError=0
+[2026-10-01 11:39:10.658] [TID:28] [HookThread] WH_KEYBOARD_LL installed: hook=13305333, lastError=0
+[2026-10-01 11:39:10.667] [TID:28] [HookThread] Entering message loop
+[2026-10-01 11:39:10.679] [TID:19] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:39:10.729] [TID:24] [GlobalHotkeyManager] Settings saved successfully to C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 11:39:10.753] [TID:24] [GlobalHotkeyManager] Settings loaded successfully from C:\Users\it252095.TSITCL\AppData\Roaming\MacroTool\hotkeys.json
+[2026-10-01 11:39:10.768] [TID:24] [MacroRecorder] Recording started
+[2026-10-01 11:39:10.784] [TID:24] [MacroRecorder] Suppressed shortcut key event: VK=0x52 ('R')
+[2026-10-01 11:39:10.795] [TID:19] [HookManager] StopHooks requested
+[2026-10-01 11:39:10.812] [TID:28] [HookThread] Break message received: 0x0464
+[2026-10-01 11:39:10.823] [TID:28] [HookThread] Exited message loop
+[2026-10-01 11:39:10.840] [TID:28] [HookThread] Unhook Mouse: result=True
+[2026-10-01 11:39:10.853] [TID:28] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:39:10.869] [TID:19] [HookManager] HookThread joined: True
+[2026-10-01 11:39:10.881] [TID:19] [HookManager] StopHooks completed

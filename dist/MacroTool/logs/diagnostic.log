@@ -344,3 +344,230 @@ Recording Stop:           1
 [2026-10-01 11:16:18.292] [TID:5] [HookManager] HookThread joined: True
 [2026-10-01 11:16:18.301] [TID:5] [HookManager] StopHooks completed
 [2026-10-01 11:16:32.957] [TID:1] [MainViewModel] OnCurrentScriptChanged: script null? True, events count=0
+[2026-10-01 11:20:00.625] [TID:1] [MainViewModel] StartRecordingCommand executed
+[2026-10-01 11:20:00.635] [TID:1] [MacroEngine] StartRecording requested. Current State=Idle
+[2026-10-01 11:20:00.645] [TID:1] [MacroRecorder] Recording started
+[2026-10-01 11:20:00.653] [TID:1] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 11:20:00.664] [TID:4] [HookThread] Initial GetCursorPos: ok=True, pt=(382,252), err=0
+[2026-10-01 11:20:00.674] [TID:4] [HookThread] OpenInputDesktop: handle=0x58C, err=0
+[2026-10-01 11:20:00.680] [TID:4] [HookThread] SetThreadDesktop: ok=True, err=0
+[2026-10-01 11:20:00.689] [TID:4] [HookThread] After SetThreadDesktop GetCursorPos: ok=True, pt=(382,252), err=0
+[2026-10-01 11:20:00.700] [TID:4] [HookThread] Thread started. TID=18828, Module=MacroTool.exe, hModule=140702084104192
+[2026-10-01 11:20:00.712] [TID:4] [HookThread] WH_MOUSE_LL installed: hook=27592843, lastError=0
+[2026-10-01 11:20:00.724] [TID:4] [HookThread] WH_KEYBOARD_LL installed: hook=31917065, lastError=0
+[2026-10-01 11:20:00.740] [TID:4] [HookThread] Entering message loop
+[2026-10-01 11:20:00.757] [TID:1] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:20:00.768] [TID:1] [MacroEngine] StartRecording finished
+[2026-10-01 11:20:06.764] [TID:1] [MainViewModel] StopRecordingCommand executed
+[2026-10-01 11:20:06.771] [TID:1] [MacroEngine] StopRecording requested. Current State=Recording
+[2026-10-01 11:20:06.780] [TID:1] [HookManager] StopHooks requested
+[2026-10-01 11:20:06.786] [TID:4] [HookThread] Break message received: 0x0464
+[2026-10-01 11:20:06.792] [TID:4] [HookThread] Exited message loop
+[2026-10-01 11:20:06.800] [TID:4] [HookThread] Unhook Mouse: result=True
+[2026-10-01 11:20:06.809] [TID:4] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:20:06.817] [TID:1] [HookManager] HookThread joined: True
+[2026-10-01 11:20:06.824] [TID:1] [HookManager] StopHooks completed
+[2026-10-01 11:20:06.830] [TID:1] [MainViewModel] OnCurrentScriptChanged: script null? False, events count=381
+[2026-10-01 11:20:06.840] [TID:1] [MainViewModel] RefreshEventList completed: MacroEvents.Count=381
+[2026-10-01 11:20:06.849] [TID:1] [MacroEngine] StopRecording finished. Events=381. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      385
+Keyboard Hook Callback:   8
+Mouse Filter Passed:      385
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   8
+Keyboard Filter Rejected: 0
+Mouse Events Created:     385
+Keyboard Events Created:  8
+Recorder Received:        393
+Recorded Events:          381
+UI Events:                381
+Recording Stop:           1
+--- Recent Filter Decisions (Last 15) ---
+  [11:20:06.258] MOUSE at (594,275) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.265] MOUSE at (595,273) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.272] MOUSE at (596,271) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.279] MOUSE at (597,271) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.286] MOUSE at (597,270) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.293] MOUSE at (597,269) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.299] MOUSE at (598,268) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.313] MOUSE at (599,267) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.327] MOUSE at (599,266) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.334] MOUSE at (600,266) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.340] MOUSE at (600,265) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.354] MOUSE at (600,265) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.361] MOUSE at (601,265) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.540] MOUSE at (601,265) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:06.762] MOUSE at (601,265) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+===================================
+
+[2026-10-01 11:20:11.744] [TID:1] [HookManager] StartHooks requested: captureMouse=False, captureKeyboard=False, monitorEmergency=True
+[2026-10-01 11:20:11.758] [TID:4] [HookThread] Initial GetCursorPos: ok=True, pt=(341,440), err=0
+[2026-10-01 11:20:11.776] [TID:4] [HookThread] OpenInputDesktop: handle=0x9D4, err=0
+[2026-10-01 11:20:11.791] [TID:4] [HookThread] SetThreadDesktop: ok=True, err=0
+[2026-10-01 11:20:11.808] [TID:4] [HookThread] After SetThreadDesktop GetCursorPos: ok=True, pt=(341,440), err=0
+[2026-10-01 11:20:11.820] [TID:4] [HookThread] Thread started. TID=7436, Module=MacroTool.exe, hModule=140702084104192
+[2026-10-01 11:20:11.838] [TID:4] [HookThread] WH_KEYBOARD_LL installed: hook=27199999, lastError=0
+[2026-10-01 11:20:11.850] [TID:4] [HookThread] Entering message loop
+[2026-10-01 11:20:11.865] [TID:1] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:20:19.062] [TID:5] [HookManager] StopHooks requested
+[2026-10-01 11:20:19.078] [TID:4] [HookThread] Break message received: 0x0464
+[2026-10-01 11:20:19.095] [TID:4] [HookThread] Exited message loop
+[2026-10-01 11:20:19.106] [TID:4] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:20:19.124] [TID:5] [HookManager] HookThread joined: True
+[2026-10-01 11:20:19.134] [TID:5] [HookManager] StopHooks completed
+[2026-10-01 11:20:30.706] [TID:1] [MainViewModel] RefreshEventList completed: MacroEvents.Count=380
+[2026-10-01 11:20:33.068] [TID:1] [MainViewModel] RefreshEventList completed: MacroEvents.Count=379
+[2026-10-01 11:20:36.333] [TID:1] [MainViewModel] StartRecordingCommand executed
+[2026-10-01 11:20:36.342] [TID:1] [MacroEngine] StartRecording requested. Current State=Idle
+[2026-10-01 11:20:36.351] [TID:1] [MacroRecorder] Recording started
+[2026-10-01 11:20:36.365] [TID:1] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 11:20:36.377] [TID:9] [HookThread] Initial GetCursorPos: ok=True, pt=(376,251), err=0
+[2026-10-01 11:20:36.390] [TID:9] [HookThread] OpenInputDesktop: handle=0x8A4, err=0
+[2026-10-01 11:20:36.404] [TID:9] [HookThread] SetThreadDesktop: ok=True, err=0
+[2026-10-01 11:20:36.419] [TID:9] [HookThread] After SetThreadDesktop GetCursorPos: ok=True, pt=(376,251), err=0
+[2026-10-01 11:20:36.432] [TID:9] [HookThread] Thread started. TID=26840, Module=MacroTool.exe, hModule=140702084104192
+[2026-10-01 11:20:36.437] [TID:9] [HookThread] WH_MOUSE_LL installed: hook=13240493, lastError=0
+[2026-10-01 11:20:36.443] [TID:9] [HookThread] WH_KEYBOARD_LL installed: hook=24381319, lastError=0
+[2026-10-01 11:20:36.450] [TID:9] [HookThread] Entering message loop
+[2026-10-01 11:20:36.457] [TID:1] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:20:36.467] [TID:1] [MacroEngine] StartRecording finished
+[2026-10-01 11:20:38.164] [TID:1] [MainViewModel] StopRecordingCommand executed
+[2026-10-01 11:20:38.170] [TID:1] [MacroEngine] StopRecording requested. Current State=Recording
+[2026-10-01 11:20:38.177] [TID:1] [HookManager] StopHooks requested
+[2026-10-01 11:20:38.186] [TID:9] [HookThread] Break message received: 0x0464
+[2026-10-01 11:20:38.193] [TID:9] [HookThread] Exited message loop
+[2026-10-01 11:20:38.198] [TID:9] [HookThread] Unhook Mouse: result=True
+[2026-10-01 11:20:38.205] [TID:9] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:20:38.213] [TID:1] [HookManager] HookThread joined: True
+[2026-10-01 11:20:38.222] [TID:1] [HookManager] StopHooks completed
+[2026-10-01 11:20:38.230] [TID:1] [MainViewModel] OnCurrentScriptChanged: script null? False, events count=29
+[2026-10-01 11:20:38.246] [TID:1] [MainViewModel] RefreshEventList completed: MacroEvents.Count=29
+[2026-10-01 11:20:38.258] [TID:1] [MacroEngine] StopRecording finished. Events=29. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      29
+Keyboard Hook Callback:   0
+Mouse Filter Passed:      29
+Mouse Filter Rejected:    0
+Keyboard Filter Passed:   0
+Keyboard Filter Rejected: 0
+Mouse Events Created:     29
+Keyboard Events Created:  0
+Recorder Received:        29
+Recorded Events:          29
+UI Events:                29
+Recording Stop:           1
+--- Recent Filter Decisions (Last 15) ---
+  [11:20:37.622] MOUSE at (509,277) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.630] MOUSE at (516,274) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.636] MOUSE at (524,273) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.643] MOUSE at (530,272) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.650] MOUSE at (537,270) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.657] MOUSE at (542,269) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.664] MOUSE at (545,268) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.670] MOUSE at (548,268) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.677] MOUSE at (551,267) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.684] MOUSE at (553,266) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.693] MOUSE at (556,265) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.698] MOUSE at (558,264) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.705] MOUSE at (558,263) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:37.939] MOUSE at (558,263) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+  [11:20:38.161] MOUSE at (558,263) TargetHwnd=0x0(PID=0) FgHwnd=0x0(PID=0) AppPid=11200 isSelf=False Reason=BYPASS
+===================================
+
+[2026-10-01 11:20:41.411] [TID:1] [MainViewModel] RefreshEventList completed: MacroEvents.Count=28
+[2026-10-01 11:20:42.883] [TID:1] [MainViewModel] RefreshEventList completed: MacroEvents.Count=27
+[2026-10-01 11:20:46.099] [TID:1] [HookManager] StartHooks requested: captureMouse=False, captureKeyboard=False, monitorEmergency=True
+[2026-10-01 11:20:46.116] [TID:9] [HookThread] Initial GetCursorPos: ok=True, pt=(344,448), err=0
+[2026-10-01 11:20:46.134] [TID:9] [HookThread] OpenInputDesktop: handle=0xBE0, err=0
+[2026-10-01 11:20:46.144] [TID:9] [HookThread] SetThreadDesktop: ok=True, err=0
+[2026-10-01 11:20:46.162] [TID:9] [HookThread] After SetThreadDesktop GetCursorPos: ok=True, pt=(344,448), err=0
+[2026-10-01 11:20:46.174] [TID:9] [HookThread] Thread started. TID=26900, Module=MacroTool.exe, hModule=140702084104192
+[2026-10-01 11:20:46.187] [TID:9] [HookThread] WH_KEYBOARD_LL installed: hook=5835623, lastError=0
+[2026-10-01 11:20:46.202] [TID:9] [HookThread] Entering message loop
+[2026-10-01 11:20:46.221] [TID:1] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:20:47.671] [TID:10] [HookManager] StopHooks requested
+[2026-10-01 11:20:47.690] [TID:9] [HookThread] Break message received: 0x0464
+[2026-10-01 11:20:47.707] [TID:9] [HookThread] Exited message loop
+[2026-10-01 11:20:47.721] [TID:9] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:20:47.735] [TID:10] [HookManager] HookThread joined: True
+[2026-10-01 11:20:47.748] [TID:10] [HookManager] StopHooks completed
+[2026-10-01 11:20:53.356] [TID:1] [MainViewModel] OnCurrentScriptChanged: script null? True, events count=0
+[2026-10-01 11:20:56.056] [TID:1] [MacroEngine] StopRecording requested. Current State=Idle
+[2026-10-01 11:29:22.429] [TID:1] [MainViewModel] StartRecordingCommand executed
+[2026-10-01 11:29:22.475] [TID:1] [MacroEngine] StartRecording requested. Current State=Idle
+[2026-10-01 11:29:22.499] [TID:1] [MacroRecorder] Recording started
+[2026-10-01 11:29:22.514] [TID:1] [HookManager] StartHooks requested: captureMouse=True, captureKeyboard=True, monitorEmergency=False
+[2026-10-01 11:29:22.536] [TID:4] [HookThread] Initial GetCursorPos: ok=True, pt=(363,178), err=0
+[2026-10-01 11:29:22.554] [TID:4] [HookThread] OpenInputDesktop: handle=0x7C0, err=0
+[2026-10-01 11:29:22.565] [TID:4] [HookThread] SetThreadDesktop: ok=True, err=0
+[2026-10-01 11:29:22.578] [TID:4] [HookThread] After SetThreadDesktop GetCursorPos: ok=True, pt=(363,178), err=0
+[2026-10-01 11:29:22.595] [TID:4] [HookThread] Thread started. TID=11408, Module=MacroTool.exe, hModule=140702084104192
+[2026-10-01 11:29:22.608] [TID:4] [HookThread] WH_MOUSE_LL installed: hook=27986793, lastError=0
+[2026-10-01 11:29:22.630] [TID:4] [HookThread] WH_KEYBOARD_LL installed: hook=12716057, lastError=0
+[2026-10-01 11:29:22.642] [TID:4] [HookThread] Entering message loop
+[2026-10-01 11:29:22.659] [TID:1] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:29:22.674] [TID:1] [MacroEngine] StartRecording finished
+[2026-10-01 11:29:34.467] [TID:1] [MainViewModel] StopRecordingCommand executed
+[2026-10-01 11:29:34.481] [TID:1] [MacroEngine] StopRecording requested. Current State=Recording
+[2026-10-01 11:29:34.503] [TID:1] [HookManager] StopHooks requested
+[2026-10-01 11:29:34.523] [TID:4] [HookThread] Break message received: 0x0464
+[2026-10-01 11:29:34.536] [TID:4] [HookThread] Exited message loop
+[2026-10-01 11:29:34.545] [TID:4] [HookThread] Unhook Mouse: result=True
+[2026-10-01 11:29:34.560] [TID:4] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:29:34.576] [TID:1] [HookManager] HookThread joined: True
+[2026-10-01 11:29:34.592] [TID:1] [HookManager] StopHooks completed
+[2026-10-01 11:29:34.608] [TID:1] [MainViewModel] OnCurrentScriptChanged: script null? False, events count=353
+[2026-10-01 11:29:34.651] [TID:1] [MainViewModel] RefreshEventList completed: MacroEvents.Count=353
+[2026-10-01 11:29:34.681] [TID:1] [MacroEngine] StopRecording finished. Events=353. Summary:
+=== Diagnostic Counters Summary ===
+Recording Start:          1
+Mouse Hook Callback:      428
+Keyboard Hook Callback:   41
+Mouse Filter Passed:      321
+Mouse Filter Rejected:    107
+Keyboard Filter Passed:   41
+Keyboard Filter Rejected: 0
+Mouse Events Created:     428
+Keyboard Events Created:  41
+Recorder Received:        469
+Recorded Events:          353
+UI Events:                353
+Recording Stop:           1
+--- Recent Filter Decisions (Last 15) ---
+  [11:29:33.980] MOUSE at (634,180) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:33.987] MOUSE at (633,180) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:33.993] MOUSE at (631,181) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.001] MOUSE at (629,182) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.007] MOUSE at (628,182) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.015] MOUSE at (627,183) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.021] MOUSE at (626,183) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.028] MOUSE at (626,184) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.042] MOUSE at (625,185) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.049] MOUSE at (624,186) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.056] MOUSE at (623,187) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.062] MOUSE at (621,189) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.069] MOUSE at (620,189) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.235] MOUSE at (620,189) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+  [11:29:34.464] MOUSE at (620,189) TargetHwnd=0x80B78(PID=28176) FgHwnd=0x80B78(PID=28176) AppPid=28176 isSelf=True Reason=SELF_PID_MATCH
+===================================
+
+[2026-10-01 11:29:50.075] [TID:1] [HookManager] StartHooks requested: captureMouse=False, captureKeyboard=False, monitorEmergency=True
+[2026-10-01 11:29:50.087] [TID:4] [HookThread] Initial GetCursorPos: ok=True, pt=(350,390), err=0
+[2026-10-01 11:29:50.103] [TID:4] [HookThread] OpenInputDesktop: handle=0x9BC, err=0
+[2026-10-01 11:29:50.117] [TID:4] [HookThread] SetThreadDesktop: ok=True, err=0
+[2026-10-01 11:29:50.130] [TID:4] [HookThread] After SetThreadDesktop GetCursorPos: ok=True, pt=(350,390), err=0
+[2026-10-01 11:29:50.143] [TID:4] [HookThread] Thread started. TID=25296, Module=MacroTool.exe, hModule=140702084104192
+[2026-10-01 11:29:50.158] [TID:4] [HookThread] WH_KEYBOARD_LL installed: hook=47057019, lastError=0
+[2026-10-01 11:29:50.170] [TID:4] [HookThread] Entering message loop
+[2026-10-01 11:29:50.186] [TID:1] [HookManager] StartHooks completed: ready=True, isRunning=True
+[2026-10-01 11:30:03.753] [TID:9] [HookManager] StopHooks requested
+[2026-10-01 11:30:03.763] [TID:4] [HookThread] Break message received: 0x0464
+[2026-10-01 11:30:03.779] [TID:4] [HookThread] Exited message loop
+[2026-10-01 11:30:03.792] [TID:4] [HookThread] Unhook Keyboard: result=True
+[2026-10-01 11:30:03.801] [TID:9] [HookManager] HookThread joined: True
+[2026-10-01 11:30:03.809] [TID:9] [HookManager] StopHooks completed
+[2026-10-01 11:30:21.288] [TID:1] [MainViewModel] OnCurrentScriptChanged: script null? True, events count=0
+[2026-10-01 11:30:25.627] [TID:1] [MacroEngine] StopRecording requested. Current State=Idle

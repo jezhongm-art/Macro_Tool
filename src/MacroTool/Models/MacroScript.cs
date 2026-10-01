@@ -31,6 +31,7 @@ public class MacroMetadata
     public long TotalDurationMs { get; set; }
     public int EventCount { get; set; }
     public ScreenBounds ScreenBounds { get; set; } = new();
+    public Services.Hotkeys.HotkeyDefinition? Shortcut { get; set; }
 }
 
 /// <summary>

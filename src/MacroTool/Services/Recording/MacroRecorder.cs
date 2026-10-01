@@ -8,6 +8,7 @@ public class MacroRecorder : IMacroRecorder
 {
     private readonly IHookManager _hookManager;
     private readonly IWindowFilter _windowFilter;
+    private readonly Services.Hotkeys.IGlobalHotkeyManager? _hotkeyManager;
     private readonly Stopwatch _stopwatch = new();
     private readonly List<MacroEvent> _recordedEvents = new();
     private readonly object _lock = new();
@@ -25,10 +26,11 @@ public class MacroRecorder : IMacroRecorder
 
     public bool IsRecording => _isRecording;
 
-    public MacroRecorder(IHookManager hookManager, IWindowFilter windowFilter)
+    public MacroRecorder(IHookManager hookManager, IWindowFilter windowFilter, Services.Hotkeys.IGlobalHotkeyManager? hotkeyManager = null)
     {
         _hookManager = hookManager ?? throw new ArgumentNullException(nameof(hookManager));
         _windowFilter = windowFilter ?? throw new ArgumentNullException(nameof(windowFilter));
+        _hotkeyManager = hotkeyManager;
 
         _hookManager.EventCaptured += OnEventCaptured;
     }
@@ -127,6 +129,12 @@ public class MacroRecorder : IMacroRecorder
         }
         else if (rawEvent.Keyboard != null)
         {
+            if (_hotkeyManager != null && _hotkeyManager.IsKeySuppressed(rawEvent.Keyboard.VirtualKey))
+            {
+                DiagnosticLogger.Log($"[MacroRecorder] Suppressed shortcut key event: VK=0x{rawEvent.Keyboard.VirtualKey:X2} ('{rawEvent.Keyboard.KeyName}')");
+                return;
+            }
+
             if (_windowFilter.IsSelfForeground())
             {
                 return;

@@ -183,6 +183,116 @@
                         </StackPanel>
                     </Border>
 
+                    <!-- グローバルショートカット設定カード -->
+                    <Border Style="{StaticResource CardPanel}">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="グローバルショートカット" Style="{StaticResource SectionHeader}" VerticalAlignment="Center"/>
+                                <Button Grid.Column="1" Command="{Binding ResetDefaultHotkeysCommand}" Content="初期化"
+                                        Background="#F1F5F9" Foreground="#64748B" FontSize="11" Padding="6,2"
+                                        ToolTip="すべてのショートカットを標準設定にリセットします"/>
+                            </Grid>
+                            <TextBlock Text="アプリが非アクティブでもキーボードから各操作を実行できます。"
+                                       FontSize="10" Foreground="#64748B" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                            <!-- 各操作ショートカット一覧 -->
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="75"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="26"/>
+                                    <RowDefinition Height="26"/>
+                                    <RowDefinition Height="26"/>
+                                    <RowDefinition Height="26"/>
+                                    <RowDefinition Height="26"/>
+                                    <RowDefinition Height="26"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- 記録開始 -->
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="記録開始:" VerticalAlignment="Center" Foreground="#475569" FontSize="11"/>
+                                <Border Grid.Row="0" Grid.Column="1" Background="#F8FAFC" CornerRadius="3" BorderBrush="#E2E8F0" BorderThickness="1" Padding="6,2" Margin="0,1,4,1">
+                                    <TextBlock Text="{Binding StartRecordingHotkeyText}" FontFamily="Consolas, monospace" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </Border>
+                                <Button Grid.Row="0" Grid.Column="2" Command="{Binding StartEditHotkeyCommand}" CommandParameter="StartRecording"
+                                        Content="変更" Background="#E2E8F0" Foreground="#334155" FontSize="11" Padding="8,2" Margin="0,1"/>
+
+                                <!-- 記録停止 -->
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="記録停止:" VerticalAlignment="Center" Foreground="#475569" FontSize="11"/>
+                                <Border Grid.Row="1" Grid.Column="1" Background="#F8FAFC" CornerRadius="3" BorderBrush="#E2E8F0" BorderThickness="1" Padding="6,2" Margin="0,1,4,1">
+                                    <TextBlock Text="{Binding StopRecordingHotkeyText}" FontFamily="Consolas, monospace" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </Border>
+                                <Button Grid.Row="1" Grid.Column="2" Command="{Binding StartEditHotkeyCommand}" CommandParameter="StopRecording"
+                                        Content="変更" Background="#E2E8F0" Foreground="#334155" FontSize="11" Padding="8,2" Margin="0,1"/>
+
+                                <!-- 再生開始 -->
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="再生開始:" VerticalAlignment="Center" Foreground="#475569" FontSize="11"/>
+                                <Border Grid.Row="2" Grid.Column="1" Background="#F8FAFC" CornerRadius="3" BorderBrush="#E2E8F0" BorderThickness="1" Padding="6,2" Margin="0,1,4,1">
+                                    <TextBlock Text="{Binding StartPlaybackHotkeyText}" FontFamily="Consolas, monospace" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </Border>
+                                <Button Grid.Row="2" Grid.Column="2" Command="{Binding StartEditHotkeyCommand}" CommandParameter="StartPlayback"
+                                        Content="変更" Background="#E2E8F0" Foreground="#334155" FontSize="11" Padding="8,2" Margin="0,1"/>
+
+                                <!-- 一時停止/再開 -->
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="一時停止/再開:" VerticalAlignment="Center" Foreground="#475569" FontSize="11"/>
+                                <Border Grid.Row="3" Grid.Column="1" Background="#F8FAFC" CornerRadius="3" BorderBrush="#E2E8F0" BorderThickness="1" Padding="6,2" Margin="0,1,4,1">
+                                    <TextBlock Text="{Binding PauseResumeHotkeyText}" FontFamily="Consolas, monospace" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </Border>
+                                <Button Grid.Row="3" Grid.Column="2" Command="{Binding StartEditHotkeyCommand}" CommandParameter="PauseResumePlayback"
+                                        Content="変更" Background="#E2E8F0" Foreground="#334155" FontSize="11" Padding="8,2" Margin="0,1"/>
+
+                                <!-- 緊急停止 -->
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="緊急停止:" VerticalAlignment="Center" Foreground="#475569" FontSize="11"/>
+                                <Border Grid.Row="4" Grid.Column="1" Background="#F8FAFC" CornerRadius="3" BorderBrush="#E2E8F0" BorderThickness="1" Padding="6,2" Margin="0,1,4,1">
+                                    <TextBlock Text="{Binding EmergencyStopHotkeyText}" FontFamily="Consolas, monospace" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </Border>
+                                <Button Grid.Row="4" Grid.Column="2" Command="{Binding StartEditHotkeyCommand}" CommandParameter="EmergencyStop"
+                                        Content="変更" Background="#E2E8F0" Foreground="#334155" FontSize="11" Padding="8,2" Margin="0,1"/>
+
+                                <!-- 現マクロ個別 -->
+                                <TextBlock Grid.Row="5" Grid.Column="0" Text="現マクロ再生:" VerticalAlignment="Center" Foreground="#475569" FontSize="11"/>
+                                <Border Grid.Row="5" Grid.Column="1" Background="#F8FAFC" CornerRadius="3" BorderBrush="#E2E8F0" BorderThickness="1" Padding="6,2" Margin="0,1,4,1">
+                                    <TextBlock Text="{Binding CurrentMacroHotkeyText}" FontFamily="Consolas, monospace" FontWeight="SemiBold" FontSize="11" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Row="5" Grid.Column="2" Orientation="Horizontal">
+                                    <Button Command="{Binding StartEditHotkeyCommand}" CommandParameter="CurrentMacro"
+                                            Content="変更" Background="#E2E8F0" Foreground="#334155" FontSize="11" Padding="6,2" Margin="0,1,2,1"/>
+                                    <Button Command="{Binding ClearCurrentMacroHotkeyCommand}"
+                                            Content="×" Background="#FEE2E2" Foreground="#DC2626" FontSize="11" Padding="6,2" Margin="0,1" ToolTip="現マクロのショートカットを解除"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- キー入力キャプチャ & 編集パネル -->
+                            <Border Background="#EFF6FF" CornerRadius="4" Padding="10,8" Margin="0,4,0,0" BorderBrush="#93C5FD" BorderThickness="1"
+                                    Visibility="{Binding IsEditingHotkey, Converter={StaticResource BoolToVis}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding EditingHotkeyTitle, StringFormat='キー設定: {0}'}" FontWeight="Bold" FontSize="11" Foreground="#1E40AF" Margin="0,0,0,4"/>
+                                    
+                                    <Border Background="#FFFFFF" CornerRadius="3" BorderBrush="#60A5FA" BorderThickness="1" Padding="8,6" Margin="0,0,0,4">
+                                        <TextBlock Text="{Binding EditingHotkeyValueText}" FontFamily="Consolas, monospace" FontWeight="Bold" FontSize="13" Foreground="#2563EB" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    
+                                    <TextBlock Text="※ 設定したいキー（修飾キー＋キー）を押してください" FontSize="10" Foreground="#475569" Margin="0,0,0,6"/>
+
+                                    <!-- エラーメッセージ -->
+                                    <TextBlock Text="{Binding HotkeyErrorMessage}" Foreground="#DC2626" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,6" TextWrapping="Wrap"
+                                               Visibility="{Binding HasHotkeyError, Converter={StaticResource BoolToVis}}"/>
+
+                                    <UniformGrid Columns="2">
+                                        <Button Command="{Binding ApplyHotkeyEditCommand}" Content="✓ 確定" Background="#2563EB" Foreground="White" FontSize="11" Padding="6,4" Margin="0,0,3,0"/>
+                                        <Button Command="{Binding CancelHotkeyEditCommand}" Content="キャンセル" Background="#E2E8F0" Foreground="#475569" FontSize="11" Padding="6,4" Margin="3,0,0,0"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
                     <!-- 再生設定カード -->
                     <Border Style="{StaticResource CardPanel}">
                         <StackPanel>

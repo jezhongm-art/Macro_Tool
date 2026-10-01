@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Input;
 using Microsoft.Win32;
 using MacroTool.Common;
 using MacroTool.Models;
@@ -10,6 +11,7 @@ using MacroTool.Services.Editing;
 using MacroTool.Services.Interop;
 using MacroTool.Services.Optimization;
 using MacroTool.Services.Playback;
+using MouseButton = MacroTool.Models.MouseButton;
 
 namespace MacroTool.ViewModels;
 
@@ -54,6 +56,15 @@ public class MainViewModel : ObservableObject, IDisposable
     private MacroEventItemViewModel? _selectedEvent;
     private long _selectedEventWaitMs;
 
+    // ショートカット設定用フィールド
+    private bool _isHotkeySettingsOpen;
+    private Services.Hotkeys.HotkeyActionType? _editingHotkeyAction;
+    private bool _isEditingCurrentMacroHotkey;
+    private Services.Hotkeys.HotkeyDefinition? _editingHotkeyValue;
+    private string _editingHotkeyTitle = string.Empty;
+    private string _hotkeyErrorMessage = string.Empty;
+    private bool _isCapturingKey;
+
     // イベント編集・追加用フィールド
     private MacroEventType _editEventType = MacroEventType.MouseMove;
     private string _editWaitMsText = "100";
@@ -71,6 +82,7 @@ public class MainViewModel : ObservableObject, IDisposable
     private bool _protectDrag = true;
 
     public MacroEngine Engine => _engine;
+    public Services.Hotkeys.IGlobalHotkeyManager? HotkeyManager => _engine.HotkeyManager;
     public ObservableCollection<MacroEventItemViewModel> MacroEvents { get; } = new();
 
     public IReadOnlyList<KeyOptionItem> AvailableKeys => KeyboardHelper.SupportedKeys;
@@ -454,6 +466,67 @@ public class MainViewModel : ObservableObject, IDisposable
     public AsyncRelayCommand LoadMacroCommand { get; }
     public RelayCommand ClearMacroCommand { get; }
 
+    // ショートカット設定関連プロパティ
+    public bool IsHotkeySettingsOpen
+    {
+        get => _isHotkeySettingsOpen;
+        set => SetProperty(ref _isHotkeySettingsOpen, value);
+    }
+
+    public string StartRecordingHotkeyText => HotkeyManager?.Settings.StartRecording.DisplayString ?? "Ctrl + Alt + R";
+    public string StopRecordingHotkeyText => HotkeyManager?.Settings.StopRecording.DisplayString ?? "Ctrl + Alt + S";
+    public string StartPlaybackHotkeyText => HotkeyManager?.Settings.StartPlayback.DisplayString ?? "Ctrl + Alt + P";
+    public string PauseResumeHotkeyText => HotkeyManager?.Settings.PauseResumePlayback.DisplayString ?? "Ctrl + Alt + Space";
+    public string EmergencyStopHotkeyText => HotkeyManager?.Settings.EmergencyStop.DisplayString ?? "F12";
+
+    public string CurrentMacroHotkeyText =>
+        _engine.Session.CurrentScript?.Metadata.Shortcut?.DisplayString ?? "未設定";
+
+    public bool IsEditingHotkey => _editingHotkeyAction.HasValue || _isEditingCurrentMacroHotkey;
+
+    public string EditingHotkeyTitle
+    {
+        get => _editingHotkeyTitle;
+        set => SetProperty(ref _editingHotkeyTitle, value);
+    }
+
+    public string EditingHotkeyValueText =>
+        _editingHotkeyValue?.DisplayString ?? (_isCapturingKey ? "キーを押してください..." : "未設定");
+
+    public string HotkeyErrorMessage
+    {
+        get => _hotkeyErrorMessage;
+        set
+        {
+            if (SetProperty(ref _hotkeyErrorMessage, value))
+            {
+                OnPropertyChanged(nameof(HasHotkeyError));
+            }
+        }
+    }
+
+    public bool HasHotkeyError => !string.IsNullOrEmpty(_hotkeyErrorMessage);
+
+    public bool IsCapturingKey
+    {
+        get => _isCapturingKey;
+        set
+        {
+            if (SetProperty(ref _isCapturingKey, value))
+            {
+                OnPropertyChanged(nameof(EditingHotkeyValueText));
+            }
+        }
+    }
+
+    // ショートカット設定用コマンド
+    public RelayCommand ToggleHotkeySettingsCommand { get; }
+    public RelayCommand<string> StartEditHotkeyCommand { get; }
+    public RelayCommand ApplyHotkeyEditCommand { get; }
+    public RelayCommand CancelHotkeyEditCommand { get; }
+    public RelayCommand ClearCurrentMacroHotkeyCommand { get; }
+    public RelayCommand ResetDefaultHotkeysCommand { get; }
+
     public MainViewModel(MacroEngine engine, MacroEditService? editService = null, MouseThinningService? thinningService = null)
     {
         _engine = engine ?? throw new ArgumentNullException(nameof(engine));
@@ -582,6 +655,40 @@ public class MainViewModel : ObservableObject, IDisposable
             () => IsIdle && HasMacro
         );
 
+        // ショートカット設定コマンド初期化
+        ToggleHotkeySettingsCommand = new RelayCommand(
+            () =>
+            {
+                IsHotkeySettingsOpen = !IsHotkeySettingsOpen;
+                if (!IsHotkeySettingsOpen)
+                {
+                    CancelHotkeyEdit();
+                }
+            }
+        );
+
+        StartEditHotkeyCommand = new RelayCommand<string>(
+            target => StartEditHotkey(target)
+        );
+
+        ApplyHotkeyEditCommand = new RelayCommand(
+            ApplyHotkeyEdit,
+            () => IsEditingHotkey && _editingHotkeyValue != null && !_editingHotkeyValue.IsEmpty
+        );
+
+        CancelHotkeyEditCommand = new RelayCommand(
+            CancelHotkeyEdit
+        );
+
+        ClearCurrentMacroHotkeyCommand = new RelayCommand(
+            ClearCurrentMacroHotkey,
+            () => HasMacro
+        );
+
+        ResetDefaultHotkeysCommand = new RelayCommand(
+            ResetDefaultHotkeys
+        );
+
         // 初期状態でキー「A」を選択
         _editSelectedKey = AvailableKeys.FirstOrDefault(k => k.KeyName == "A");
 
@@ -590,6 +697,204 @@ public class MainViewModel : ObservableObject, IDisposable
             Interval = TimeSpan.FromMilliseconds(100)
         };
         _diagTimer.Tick += (s, e) => OnPropertyChanged(nameof(DiagnosticStatusText));
+    }
+
+    public void StartEditHotkey(string? target)
+    {
+        if (string.IsNullOrEmpty(target)) return;
+
+        CancelHotkeyEdit();
+
+        if (string.Equals(target, "CurrentMacro", StringComparison.OrdinalIgnoreCase))
+        {
+            _isEditingCurrentMacroHotkey = true;
+            EditingHotkeyTitle = $"マクロ「{CurrentMacroTitle}」のショートカット";
+            _editingHotkeyValue = _engine.Session.CurrentScript?.Metadata.Shortcut?.Clone();
+        }
+        else if (Enum.TryParse<Services.Hotkeys.HotkeyActionType>(target, true, out var action))
+        {
+            _editingHotkeyAction = action;
+            EditingHotkeyTitle = action switch
+            {
+                Services.Hotkeys.HotkeyActionType.StartRecording => "記録開始",
+                Services.Hotkeys.HotkeyActionType.StopRecording => "記録停止",
+                Services.Hotkeys.HotkeyActionType.StartPlayback => "再生開始",
+                Services.Hotkeys.HotkeyActionType.PauseResumePlayback => "一時停止 / 再開",
+                Services.Hotkeys.HotkeyActionType.EmergencyStop => "緊急停止 (F12)",
+                _ => target
+            };
+
+            if (HotkeyManager != null)
+            {
+                _editingHotkeyValue = action switch
+                {
+                    Services.Hotkeys.HotkeyActionType.StartRecording => HotkeyManager.Settings.StartRecording.Clone(),
+                    Services.Hotkeys.HotkeyActionType.StopRecording => HotkeyManager.Settings.StopRecording.Clone(),
+                    Services.Hotkeys.HotkeyActionType.StartPlayback => HotkeyManager.Settings.StartPlayback.Clone(),
+                    Services.Hotkeys.HotkeyActionType.PauseResumePlayback => HotkeyManager.Settings.PauseResumePlayback.Clone(),
+                    Services.Hotkeys.HotkeyActionType.EmergencyStop => HotkeyManager.Settings.EmergencyStop.Clone(),
+                    _ => null
+                };
+            }
+        }
+
+        IsCapturingKey = true;
+        HotkeyErrorMessage = string.Empty;
+        OnPropertyChanged(nameof(IsEditingHotkey));
+        OnPropertyChanged(nameof(EditingHotkeyTitle));
+        OnPropertyChanged(nameof(EditingHotkeyValueText));
+        ApplyHotkeyEditCommand.RaiseCanExecuteChanged();
+    }
+
+    public void CaptureKey(Key key, ModifierKeys modifiers)
+    {
+        if (!IsCapturingKey) return;
+
+        // 単体の修飾キーのみ押下時はメインキーを待機
+        if (key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt or Key.LeftShift or Key.RightShift or Key.LWin or Key.RWin or Key.System)
+        {
+            return;
+        }
+
+        Services.Hotkeys.HotkeyModifiers mods = Services.Hotkeys.HotkeyModifiers.None;
+        if ((modifiers & ModifierKeys.Control) != 0) mods |= Services.Hotkeys.HotkeyModifiers.Control;
+        if ((modifiers & ModifierKeys.Alt) != 0) mods |= Services.Hotkeys.HotkeyModifiers.Alt;
+        if ((modifiers & ModifierKeys.Shift) != 0) mods |= Services.Hotkeys.HotkeyModifiers.Shift;
+        if ((modifiers & ModifierKeys.Windows) != 0) mods |= Services.Hotkeys.HotkeyModifiers.Win;
+
+        int vk = KeyInterop.VirtualKeyFromKey(key);
+        string keyName = key.ToString();
+
+        _editingHotkeyValue = new Services.Hotkeys.HotkeyDefinition(mods, vk, keyName);
+        IsCapturingKey = false;
+        HotkeyErrorMessage = string.Empty;
+
+        // 競合チェック
+        if (HotkeyManager != null)
+        {
+            if (_isEditingCurrentMacroHotkey)
+            {
+                string path = _engine.Session.CurrentFilePath ?? "current";
+                if (HotkeyManager.CheckConflict(_editingHotkeyValue, Services.Hotkeys.HotkeyActionType.PlaySpecificMacro, path, out string conflict))
+                {
+                    HotkeyErrorMessage = $"このショートカットは既に使用されています ({conflict})。";
+                }
+            }
+            else if (_editingHotkeyAction.HasValue)
+            {
+                if (HotkeyManager.CheckConflict(_editingHotkeyValue, _editingHotkeyAction.Value, null, out string conflict))
+                {
+                    HotkeyErrorMessage = $"このショートカットは既に使用されています ({conflict})。";
+                }
+            }
+        }
+
+        OnPropertyChanged(nameof(EditingHotkeyValueText));
+        ApplyHotkeyEditCommand.RaiseCanExecuteChanged();
+    }
+
+    public void ApplyHotkeyEdit()
+    {
+        if (_editingHotkeyValue == null || HotkeyManager == null) return;
+
+        if (_isEditingCurrentMacroHotkey)
+        {
+            var script = _engine.Session.CurrentScript;
+            string macroPath = _engine.Session.CurrentFilePath ?? script?.Metadata.Title ?? "current";
+
+            if (HotkeyManager.CheckConflict(_editingHotkeyValue, Services.Hotkeys.HotkeyActionType.PlaySpecificMacro, macroPath, out string conflict))
+            {
+                HotkeyErrorMessage = $"このショートカットは既に使用されています ({conflict})。";
+                return;
+            }
+
+            if (script != null)
+            {
+                script.Metadata.Shortcut = _editingHotkeyValue.Clone();
+            }
+
+            if (!string.IsNullOrEmpty(_engine.Session.CurrentFilePath))
+            {
+                HotkeyManager.UpdateMacroHotkey(_engine.Session.CurrentFilePath, _editingHotkeyValue, out string err);
+                if (!string.IsNullOrEmpty(err))
+                {
+                    HotkeyErrorMessage = err;
+                    return;
+                }
+            }
+
+            StatusMessage = $"マクロショートカットを設定しました: {_editingHotkeyValue.DisplayString}";
+        }
+        else if (_editingHotkeyAction.HasValue)
+        {
+            var action = _editingHotkeyAction.Value;
+            if (!HotkeyManager.UpdateGlobalHotkey(action, _editingHotkeyValue, out string err))
+            {
+                HotkeyErrorMessage = err;
+                return;
+            }
+
+            StatusMessage = $"{EditingHotkeyTitle} のショートカットを設定しました: {_editingHotkeyValue.DisplayString}";
+        }
+
+        CancelHotkeyEdit();
+        RefreshHotkeyDisplay();
+    }
+
+    public void CancelHotkeyEdit()
+    {
+        _editingHotkeyAction = null;
+        _isEditingCurrentMacroHotkey = false;
+        _editingHotkeyValue = null;
+        _isCapturingKey = false;
+        HotkeyErrorMessage = string.Empty;
+
+        OnPropertyChanged(nameof(IsEditingHotkey));
+        OnPropertyChanged(nameof(IsCapturingKey));
+        OnPropertyChanged(nameof(EditingHotkeyValueText));
+        OnPropertyChanged(nameof(HotkeyErrorMessage));
+        OnPropertyChanged(nameof(HasHotkeyError));
+        ApplyHotkeyEditCommand.RaiseCanExecuteChanged();
+    }
+
+    public void ClearCurrentMacroHotkey()
+    {
+        var script = _engine.Session.CurrentScript;
+        if (script != null)
+        {
+            script.Metadata.Shortcut = null;
+            if (!string.IsNullOrEmpty(_engine.Session.CurrentFilePath))
+            {
+                HotkeyManager?.UpdateMacroHotkey(_engine.Session.CurrentFilePath, null, out _);
+            }
+            StatusMessage = "マクロショートカットを解除しました";
+            RefreshHotkeyDisplay();
+        }
+    }
+
+    public void ResetDefaultHotkeys()
+    {
+        if (HotkeyManager == null) return;
+        HotkeyManager.UpdateGlobalHotkey(Services.Hotkeys.HotkeyActionType.StartRecording, new Services.Hotkeys.HotkeyDefinition(Services.Hotkeys.HotkeyModifiers.Control | Services.Hotkeys.HotkeyModifiers.Alt, 0x52, "R"), out _);
+        HotkeyManager.UpdateGlobalHotkey(Services.Hotkeys.HotkeyActionType.StopRecording, new Services.Hotkeys.HotkeyDefinition(Services.Hotkeys.HotkeyModifiers.Control | Services.Hotkeys.HotkeyModifiers.Alt, 0x53, "S"), out _);
+        HotkeyManager.UpdateGlobalHotkey(Services.Hotkeys.HotkeyActionType.StartPlayback, new Services.Hotkeys.HotkeyDefinition(Services.Hotkeys.HotkeyModifiers.Control | Services.Hotkeys.HotkeyModifiers.Alt, 0x50, "P"), out _);
+        HotkeyManager.UpdateGlobalHotkey(Services.Hotkeys.HotkeyActionType.PauseResumePlayback, new Services.Hotkeys.HotkeyDefinition(Services.Hotkeys.HotkeyModifiers.Control | Services.Hotkeys.HotkeyModifiers.Alt, 0x20, "Space"), out _);
+        HotkeyManager.UpdateGlobalHotkey(Services.Hotkeys.HotkeyActionType.EmergencyStop, new Services.Hotkeys.HotkeyDefinition(Services.Hotkeys.HotkeyModifiers.None, 0x7B, "F12"), out _);
+
+        RefreshHotkeyDisplay();
+        StatusMessage = "ショートカットを初期設定にリセットしました";
+    }
+
+    public void RefreshHotkeyDisplay()
+    {
+        OnPropertyChanged(nameof(StartRecordingHotkeyText));
+        OnPropertyChanged(nameof(StopRecordingHotkeyText));
+        OnPropertyChanged(nameof(StartPlaybackHotkeyText));
+        OnPropertyChanged(nameof(PauseResumeHotkeyText));
+        OnPropertyChanged(nameof(EmergencyStopHotkeyText));
+        OnPropertyChanged(nameof(CurrentMacroHotkeyText));
+        OnPropertyChanged(nameof(EditingHotkeyValueText));
+        OnPropertyChanged(nameof(IsEditingHotkey));
     }
 
     private void OnEngineStateChanged(MacroEngineState state)
@@ -664,6 +969,13 @@ public class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(CanMoveUp));
         OnPropertyChanged(nameof(CanMoveDown));
 
+        if (script?.Metadata.Shortcut != null && !string.IsNullOrEmpty(_engine.Session.CurrentFilePath))
+        {
+            HotkeyManager?.UpdateMacroHotkey(_engine.Session.CurrentFilePath, script.Metadata.Shortcut, out _);
+        }
+        RefreshHotkeyDisplay();
+
+        ClearCurrentMacroHotkeyCommand.RaiseCanExecuteChanged();
         StartPlaybackCommand.RaiseCanExecuteChanged();
         SaveMacroCommand.RaiseCanExecuteChanged();
         ClearMacroCommand.RaiseCanExecuteChanged();
