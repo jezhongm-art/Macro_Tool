@@ -103,3 +103,4 @@ C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\tests\MacroTool.Tests\obj\De
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\tests\MacroTool.Tests\obj\Debug\net8.0-windows\MacroTool.Tests.pdb
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\tests\MacroTool.Tests\obj\Debug\net8.0-windows\MacroTool.Tests.genruntimeconfig.cache
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\tests\MacroTool.Tests\obj\Debug\net8.0-windows\ref\MacroTool.Tests.dll
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\tests\MacroTool.Tests\obj\Debug\net8.0-windows\MacroTool.Tests.sourcelink.json

@@ -18,3 +18,4 @@ C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Debug\net8
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Debug\net8.0-windows\MacroTool.pdb
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Debug\net8.0-windows\MacroTool.genruntimeconfig.cache
 C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Debug\net8.0-windows\ref\MacroTool.dll
+C:\Users\it252095.TSITCL\Desktop\Project\Macro_Tool\src\MacroTool\obj\Debug\net8.0-windows\MacroTool.sourcelink.json

@@ -22,6 +22,7 @@ public class MacroEngine : IDisposable
     public event Action<MacroEngineState>? StateChanged;
     public event Action<string>? StatusMessageUpdated;
     public event Action<int, int>? PlaybackProgressChanged;
+    public event Action<int>? PlaybackLoopIterationChanged;
     public event Action<int>? EventCountUpdated;
 
     public MacroEngineState State => _state;
@@ -46,6 +47,7 @@ public class MacroEngine : IDisposable
         _recorder.RecordingCompleted += OnRecordingCompleted;
 
         _player.PlaybackProgressChanged += (current, total) => PlaybackProgressChanged?.Invoke(current, total);
+        _player.LoopIterationChanged += loop => PlaybackLoopIterationChanged?.Invoke(loop);
         _player.PlaybackCompleted += OnPlaybackCompleted;
         _player.PlaybackCancelled += OnPlaybackCancelled;
 
@@ -123,9 +125,27 @@ public class MacroEngine : IDisposable
         }
     }
 
-    public void StopPlayback()
+    public void PausePlayback()
     {
         if (_state != MacroEngineState.Playing) return;
+
+        _player.Pause();
+        SetState(MacroEngineState.Paused);
+        StatusMessageUpdated?.Invoke("一時停止中 (Paused)");
+    }
+
+    public void ResumePlayback()
+    {
+        if (_state != MacroEngineState.Paused) return;
+
+        SetState(MacroEngineState.Playing);
+        StatusMessageUpdated?.Invoke("再生中... (緊急停止: F12)");
+        _player.Resume();
+    }
+
+    public void StopPlayback()
+    {
+        if (_state != MacroEngineState.Playing && _state != MacroEngineState.Paused) return;
 
         _player.Stop();
         _playCts?.Cancel();
@@ -133,7 +153,7 @@ public class MacroEngine : IDisposable
 
     private void OnEmergencyStop()
     {
-        if (_state == MacroEngineState.Playing)
+        if (_state == MacroEngineState.Playing || _state == MacroEngineState.Paused)
         {
             StatusMessageUpdated?.Invoke("緊急停止が実行されました (F12)。全入力を強制解放しました。");
             StopPlayback();

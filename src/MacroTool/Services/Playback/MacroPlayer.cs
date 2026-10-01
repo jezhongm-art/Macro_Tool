@@ -14,6 +14,9 @@ public class MacroPlayer : IMacroPlayer
 
     private CancellationTokenSource? _internalCts;
     private bool _isPlaying;
+    private volatile bool _isPaused;
+    private volatile TaskCompletionSource<bool>? _pauseTcs;
+    private int _currentLoop;
     private bool _disposed;
 
     public event Action<int, int>? PlaybackProgressChanged;
@@ -22,6 +25,8 @@ public class MacroPlayer : IMacroPlayer
     public event Action? PlaybackCancelled;
 
     public bool IsPlaying => _isPlaying;
+    public bool IsPaused => _isPaused;
+    public int CurrentLoop => _currentLoop;
 
     public MacroPlayer(IInputSimulator inputSimulator, ISafetyManager safetyManager)
     {
@@ -43,6 +48,8 @@ public class MacroPlayer : IMacroPlayer
         {
             if (_isPlaying) return;
             _isPlaying = true;
+            _isPaused = false;
+            _currentLoop = 0;
             _internalCts = CancellationTokenSource.CreateLinkedTokenSource(externalCt);
         }
 
@@ -53,24 +60,26 @@ public class MacroPlayer : IMacroPlayer
             _timer.BeginPeriod();
             _safetyManager.Reset();
 
-            int currentLoop = 0;
             while (!ct.IsCancellationRequested)
             {
-                currentLoop++;
-                LoopIterationChanged?.Invoke(currentLoop);
+                lock (_lock)
+                {
+                    _currentLoop++;
+                }
+                LoopIterationChanged?.Invoke(_currentLoop);
 
                 await PlaySingleSequenceAsync(script.Events, settings.SpeedMultiplier, ct).ConfigureAwait(false);
 
                 // 設定回数に達したかチェック
-                if (!settings.IsInfiniteLoop && currentLoop >= settings.RepeatCount)
+                if (!settings.IsInfiniteLoop && _currentLoop >= settings.RepeatCount)
                 {
                     break;
                 }
 
-                // ループ間インターバル待機
+                // ループ間インターバル待機 (一時停止対応)
                 if (settings.LoopIntervalMs > 0)
                 {
-                    await HighPrecisionTimer.PreciseDelayAsync(settings.LoopIntervalMs, ct).ConfigureAwait(false);
+                    await DelayWithPauseAsync(settings.LoopIntervalMs, ct).ConfigureAwait(false);
                 }
             }
 
@@ -89,6 +98,9 @@ public class MacroPlayer : IMacroPlayer
             lock (_lock)
             {
                 _isPlaying = false;
+                _isPaused = false;
+                _pauseTcs?.TrySetResult(true);
+                _pauseTcs = null;
                 _internalCts?.Dispose();
                 _internalCts = null;
             }
@@ -99,7 +111,6 @@ public class MacroPlayer : IMacroPlayer
     {
         if (speedMultiplier <= 0) speedMultiplier = 1.0;
 
-        var stopwatch = Stopwatch.StartNew();
         long previousRecordedTime = 0;
 
         for (int i = 0; i < events.Count; i++)
@@ -109,18 +120,88 @@ public class MacroPlayer : IMacroPlayer
             var currentEvent = events[i];
             long currentRecordedTime = currentEvent.TimeOffsetMs;
 
-            // 前回イベントとの間隔を計算し、速度倍率を適用
+            // 前回イベントとの間隔を計算し、速度倍率を適用 (一時停止対応待機)
             long deltaRecorded = currentRecordedTime - previousRecordedTime;
             if (deltaRecorded > 0)
             {
                 double targetWaitMs = deltaRecorded / speedMultiplier;
-                await HighPrecisionTimer.PreciseDelayAsync(targetWaitMs, ct).ConfigureAwait(false);
+                await DelayWithPauseAsync(targetWaitMs, ct).ConfigureAwait(false);
             }
             previousRecordedTime = currentRecordedTime;
+
+            // イベント実行直前にも一時停止チェック
+            await WaitIfPausedAsync(ct).ConfigureAwait(false);
+            ct.ThrowIfCancellationRequested();
 
             // イベントを再現
             ExecuteEvent(currentEvent);
             PlaybackProgressChanged?.Invoke(i + 1, events.Count);
+        }
+    }
+
+    private async Task DelayWithPauseAsync(double targetWaitMs, CancellationToken ct)
+    {
+        double remainingMs = targetWaitMs;
+        while (remainingMs > 0)
+        {
+            ct.ThrowIfCancellationRequested();
+            await WaitIfPausedAsync(ct).ConfigureAwait(false);
+
+            double step = Math.Min(remainingMs, 50.0);
+            await HighPrecisionTimer.PreciseDelayAsync(step, ct).ConfigureAwait(false);
+            remainingMs -= step;
+        }
+    }
+
+    private async Task WaitIfPausedAsync(CancellationToken ct)
+    {
+        while (_isPaused)
+        {
+            ct.ThrowIfCancellationRequested();
+            TaskCompletionSource<bool>? tcs;
+            lock (_lock)
+            {
+                if (!_isPaused) return;
+                tcs = _pauseTcs;
+            }
+
+            if (tcs != null)
+            {
+                using var reg = ct.Register(() => tcs.TrySetCanceled());
+                try
+                {
+                    await tcs.Task.ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    ct.ThrowIfCancellationRequested();
+                }
+            }
+            else
+            {
+                await Task.Delay(10, ct).ConfigureAwait(false);
+            }
+        }
+    }
+
+    public void Pause()
+    {
+        lock (_lock)
+        {
+            if (!_isPlaying || _isPaused) return;
+            _isPaused = true;
+            _pauseTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _safetyManager.ReleaseAllHeldInputs();
+        }
+    }
+
+    public void Resume()
+    {
+        lock (_lock)
+        {
+            if (!_isPlaying || !_isPaused) return;
+            _isPaused = false;
+            _pauseTcs?.TrySetResult(true);
         }
     }
 
@@ -188,6 +269,8 @@ public class MacroPlayer : IMacroPlayer
     {
         lock (_lock)
         {
+            _isPaused = false;
+            _pauseTcs?.TrySetResult(true);
             if (_isPlaying && _internalCts != null && !_internalCts.IsCancellationRequested)
             {
                 _internalCts.Cancel();

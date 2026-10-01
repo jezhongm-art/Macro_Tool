@@ -5,218 +5,387 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:MacroTool.ViewModels"
         mc:Ignorable="d"
-        Title="PC操作マクロツール (Macro Tool)" Height="520" Width="680"
+        Title="PC操作マクロツール (Macro Tool)" Height="700" Width="1000"
+        MinHeight="600" MinWidth="850"
         WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI, Meiryo UI" FontSize="13"
-        Background="#F5F6F8">
-    <Grid Margin="16">
+        Background="#F1F5F9">
+
+    <Window.Resources>
+        <!-- ボタン基本スタイル -->
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- グループボックス・カードスタイル -->
+        <Style x:Key="CardPanel" TargetType="Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <!-- セクションタイトルスタイル -->
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="14">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- ステータス表示 -->
-            <RowDefinition Height="Auto"/> <!-- メイン操作ボタン -->
-            <RowDefinition Height="Auto"/> <!-- マクロ情報 & 進捗 -->
-            <RowDefinition Height="*"/>    <!-- 再生設定 & ファイル操作 -->
-            <RowDefinition Height="Auto"/> <!-- 緊急停止案内バナー -->
+            <RowDefinition Height="Auto"/> <!-- 1. ステータスバー -->
+            <RowDefinition Height="*"/>    <!-- 2. メインコンテンツ (左右2ペイン) -->
+            <RowDefinition Height="Auto"/> <!-- 3. 再生進捗 & 緊急停止バナー -->
         </Grid.RowDefinitions>
 
         <!-- 1. ステータス表示バー -->
-        <Border Grid.Row="0" Background="#FFFFFF" CornerRadius="6" Padding="12,10" Margin="0,0,0,12"
-                BorderBrush="#E2E8F0" BorderThickness="1">
+        <Border Grid.Row="0" Style="{StaticResource CardPanel}" Padding="10,8" Margin="0,0,0,10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <!-- 状態インジケータバッジ -->
-                    <Border CornerRadius="4" Padding="8,4" Margin="0,0,10,0">
-                        <Border.Style>
-                            <Style TargetType="Border">
-                                <Setter Property="Background" Value="#E2E8F0"/>
+                <!-- 状態インジケータバッジ -->
+                <Border Grid.Column="0" CornerRadius="4" Padding="10,4" Margin="0,0,12,0">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="#94A3B8"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentState}" Value="Idle">
+                                    <Setter Property="Background" Value="#64748B"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CurrentState}" Value="Recording">
+                                    <Setter Property="Background" Value="#DC2626"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CurrentState}" Value="Playing">
+                                    <Setter Property="Background" Value="#16A34A"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CurrentState}" Value="Paused">
+                                    <Setter Property="Background" Value="#D97706"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock FontWeight="Bold" FontSize="11" Foreground="#FFFFFF">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="待機中 (IDLE)"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsRecording}" Value="True">
-                                        <Setter Property="Background" Value="#EF4444"/>
+                                    <DataTrigger Binding="{Binding CurrentState}" Value="Recording">
+                                        <Setter Property="Text" Value="● 記録中 (REC)"/>
                                     </DataTrigger>
-                                    <DataTrigger Binding="{Binding IsPlaying}" Value="True">
-                                        <Setter Property="Background" Value="#10B981"/>
+                                    <DataTrigger Binding="{Binding CurrentState}" Value="Playing">
+                                        <Setter Property="Text" Value="▶ 再生中 (PLAY)"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding CurrentState}" Value="Paused">
+                                        <Setter Property="Text" Value="⏸ 一時停止中 (PAUSED)"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </Border.Style>
-                        <TextBlock FontWeight="SemiBold" FontSize="11">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Text" Value="待機中 (IDLE)"/>
-                                    <Setter Property="Foreground" Value="#475569"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsRecording}" Value="True">
-                                            <Setter Property="Text" Value="● 記録中 (REC)"/>
-                                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding IsPlaying}" Value="True">
-                                            <Setter Property="Text" Value="▶ 再生中 (PLAY)"/>
-                                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                    </Border>
-                </StackPanel>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
 
+                <!-- ステータスメッセージ -->
                 <TextBlock Grid.Column="1" Text="{Binding StatusMessage}" VerticalAlignment="Center"
-                           Foreground="#334155" TextTrimming="CharacterEllipsis"/>
+                           Foreground="#1E293B" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+
+                <!-- マクロ情報サマリー -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="イベント数: " Foreground="#64748B"/>
+                    <TextBlock Text="{Binding RecordedEventCount}" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,12,0"/>
+                    <TextBlock Text="総時間: " Foreground="#64748B"/>
+                    <TextBlock Text="{Binding TotalDurationMs, StringFormat={}{0} ms}" FontWeight="Bold" Foreground="#0F172A"/>
+                </StackPanel>
             </Grid>
         </Border>
 
-        <!-- 2. 操作ボタン群 -->
-        <Border Grid.Row="1" Background="#FFFFFF" CornerRadius="6" Padding="14" Margin="0,0,0,12"
-                BorderBrush="#E2E8F0" BorderThickness="1">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- 記録開始 -->
-                <Button Grid.Column="0" Command="{Binding StartRecordingCommand}" Margin="4,0"
-                        Padding="10,8" FontWeight="SemiBold" Background="#DC2626" Foreground="White"
-                        BorderThickness="0" Cursor="Hand">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="● 記録開始"/>
-                    </StackPanel>
-                </Button>
-
-                <!-- 記録停止 -->
-                <Button Grid.Column="1" Command="{Binding StopRecordingCommand}" Margin="4,0"
-                        Padding="10,8" FontWeight="SemiBold" Background="#64748B" Foreground="White"
-                        BorderThickness="0" Cursor="Hand">
-                    <TextBlock Text="■ 記録停止"/>
-                </Button>
-
-                <!-- 再生開始 -->
-                <Button Grid.Column="2" Command="{Binding StartPlaybackCommand}" Margin="4,0"
-                        Padding="10,8" FontWeight="SemiBold" Background="#2563EB" Foreground="White"
-                        BorderThickness="0" Cursor="Hand">
-                    <TextBlock Text="▶ 再生開始"/>
-                </Button>
-
-                <!-- 再生停止 -->
-                <Button Grid.Column="3" Command="{Binding StopPlaybackCommand}" Margin="4,0"
-                        Padding="10,8" FontWeight="SemiBold" Background="#F59E0B" Foreground="White"
-                        BorderThickness="0" Cursor="Hand">
-                    <TextBlock Text="■ 再生停止"/>
-                </Button>
-            </Grid>
-        </Border>
-
-        <!-- 3. マクロ情報 & 進捗 -->
-        <Border Grid.Row="2" Background="#FFFFFF" CornerRadius="6" Padding="14" Margin="0,0,0,12"
-                BorderBrush="#E2E8F0" BorderThickness="1">
-            <StackPanel>
-                <Grid Margin="0,0,0,8">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-
-                    <TextBlock Grid.Column="0" Text="対象マクロ:" FontWeight="Bold" Foreground="#475569" Margin="0,0,8,0"/>
-                    <TextBlock Grid.Column="1" Text="{Binding CurrentMacroTitle}" Foreground="#0F172A" TextTrimming="CharacterEllipsis"/>
-                    <StackPanel Grid.Column="2" Orientation="Horizontal">
-                        <TextBlock Text="記録イベント: " Foreground="#64748B"/>
-                        <TextBlock Text="{Binding RecordedEventCount}" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,12,0"/>
-                        <TextBlock Text="総時間: " Foreground="#64748B"/>
-                        <TextBlock Text="{Binding TotalDurationMs, StringFormat={}{0} ms}" FontWeight="Bold" Foreground="#0F172A"/>
-                    </StackPanel>
-                </Grid>
-
-                <!-- 再生進捗バー -->
-                <ProgressBar Height="8" Minimum="0"
-                             Maximum="{Binding PlaybackTotalEvents, FallbackValue=100}"
-                             Value="{Binding PlaybackCurrentEvent, FallbackValue=0}"
-                             Foreground="#2563EB" Background="#E2E8F0" BorderThickness="0"/>
-            </StackPanel>
-        </Border>
-
-        <!-- 4. 再生詳細設定 & ファイル操作 -->
-        <Grid Grid.Row="3" Margin="0,0,0,12">
+        <!-- 2. メインコンテンツ (左右2ペイン) -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="3*"/>
-                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- 再生設定 -->
-            <Border Grid.Column="0" Background="#FFFFFF" CornerRadius="6" Padding="14" Margin="0,0,6,0"
-                    BorderBrush="#E2E8F0" BorderThickness="1">
+            <!-- 左ペイン: 操作・設定パネル -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,10,0">
                 <StackPanel>
-                    <TextBlock Text="再生設定 (Playback Settings)" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,10"/>
+                    <!-- 操作ボタンカード -->
+                    <Border Style="{StaticResource CardPanel}">
+                        <StackPanel>
+                            <TextBlock Text="マクロ操作コントロール" Style="{StaticResource SectionHeader}"/>
 
-                    <Grid Margin="0,0,0,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="100"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="再生回数:" VerticalAlignment="Center" Foreground="#475569"/>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <TextBox Width="60" Text="{Binding RepeatCount, UpdateSourceTrigger=PropertyChanged}"
-                                     IsEnabled="{Binding CanEditRepeatCount}" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
-                            <CheckBox Content="無限ループ" IsChecked="{Binding IsInfiniteLoop}" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Grid>
+                            <!-- 記録操作 -->
+                            <TextBlock Text="記録 (Recording)" FontSize="11" Foreground="#64748B" Margin="0,0,0,4"/>
+                            <UniformGrid Columns="2" Margin="0,0,0,8">
+                                <Button Command="{Binding StartRecordingCommand}" Content="● 記録開始"
+                                        Background="#DC2626" Foreground="White" Margin="0,0,4,0"/>
+                                <Button Command="{Binding StopRecordingCommand}" Content="■ 記録停止"
+                                        Background="#475569" Foreground="White" Margin="4,0,0,0"/>
+                            </UniformGrid>
 
-                    <Grid Margin="0,0,0,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="100"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="ループ間隔:" VerticalAlignment="Center" Foreground="#475569"/>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <TextBox Width="60" Text="{Binding LoopIntervalMs, UpdateSourceTrigger=PropertyChanged}"
-                                     VerticalContentAlignment="Center" Margin="0,0,6,0"/>
-                            <TextBlock Text="ms (ミリ秒)" VerticalAlignment="Center" Foreground="#64748B"/>
+                            <!-- 再生操作 (Pause / Resume 追加) -->
+                            <TextBlock Text="再生 (Playback)" FontSize="11" Foreground="#64748B" Margin="0,0,0,4"/>
+                            <UniformGrid Columns="2" Margin="0,0,0,6">
+                                <Button Command="{Binding StartPlaybackCommand}" Content="▶ 再生開始"
+                                        Background="#2563EB" Foreground="White" Margin="0,0,4,0"/>
+                                <Button Command="{Binding StopPlaybackCommand}" Content="■ 再生停止"
+                                        Background="#EF4444" Foreground="White" Margin="4,0,0,0"/>
+                            </UniformGrid>
+                            <UniformGrid Columns="2">
+                                <Button Command="{Binding PausePlaybackCommand}" Content="⏸ 一時停止"
+                                        Background="#D97706" Foreground="White" Margin="0,0,4,0"/>
+                                <Button Command="{Binding ResumePlaybackCommand}" Content="▶ 再開"
+                                        Background="#059669" Foreground="White" Margin="4,0,0,0"/>
+                            </UniformGrid>
                         </StackPanel>
-                    </Grid>
+                    </Border>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="100"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="再生速度:" VerticalAlignment="Center" Foreground="#475569"/>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <TextBox Width="60" Text="{Binding SpeedMultiplier, UpdateSourceTrigger=PropertyChanged}"
-                                     VerticalContentAlignment="Center" Margin="0,0,6,0"/>
-                            <TextBlock Text="倍速 (例: 1.0 = 等倍, 2.0 = 2倍)" VerticalAlignment="Center" Foreground="#64748B"/>
+                    <!-- 再生設定カード -->
+                    <Border Style="{StaticResource CardPanel}">
+                        <StackPanel>
+                            <TextBlock Text="再生詳細設定" Style="{StaticResource SectionHeader}"/>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="再生回数:" VerticalAlignment="Center" Foreground="#475569"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <TextBox Width="60" Text="{Binding RepeatCount, UpdateSourceTrigger=PropertyChanged}"
+                                             IsEnabled="{Binding CanEditRepeatCount}" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+                                    <CheckBox Content="無限ループ" IsChecked="{Binding IsInfiniteLoop}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="ループ間隔:" VerticalAlignment="Center" Foreground="#475569"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <TextBox Width="60" Text="{Binding LoopIntervalMs, UpdateSourceTrigger=PropertyChanged}"
+                                             VerticalContentAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="ms (ミリ秒)" VerticalAlignment="Center" Foreground="#64748B"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="再生速度:" VerticalAlignment="Center" Foreground="#475569"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <TextBox Width="60" Text="{Binding SpeedMultiplier, UpdateSourceTrigger=PropertyChanged}"
+                                             VerticalContentAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="倍速 (例: 1.0, 2.0)" VerticalAlignment="Center" Foreground="#64748B"/>
+                                </StackPanel>
+                            </Grid>
                         </StackPanel>
-                    </Grid>
+                    </Border>
+
+                    <!-- マウス移動の間引きカード (要件5) -->
+                    <Border Style="{StaticResource CardPanel}">
+                        <StackPanel>
+                            <TextBlock Text="マウス移動の間引き (最適化)" Style="{StaticResource SectionHeader}"/>
+                            <TextBlock Text="連続する微小なマウス移動を削除し、データ量を軽量化します。"
+                                       FontSize="11" Foreground="#64748B" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="移動閾値:" VerticalAlignment="Center" Foreground="#475569"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <TextBox Width="50" Text="{Binding ThinningDistance, UpdateSourceTrigger=PropertyChanged}"
+                                             VerticalContentAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="px (直前差分)" VerticalAlignment="Center" Foreground="#64748B"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <CheckBox Content="ドラッグ操作中の移動を保護する" IsChecked="{Binding ProtectDrag}"
+                                      Margin="0,0,0,8" ToolTip="チェック時はマウスボタン押下中の移動を削除しません"/>
+
+                            <Button Command="{Binding ThinMouseMovesCommand}" Content="⚡ マウス移動を間引く"
+                                    Background="#4F46E5" Foreground="White" Padding="8,6"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ファイル保存・読込 & マクロ名カード (要件8, 9) -->
+                    <Border Style="{StaticResource CardPanel}">
+                        <StackPanel>
+                            <TextBlock Text="マクロ名 &amp; ファイル管理" Style="{StaticResource SectionHeader}"/>
+
+                            <TextBlock Text="マクロ名称:" FontSize="11" Foreground="#475569" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding CurrentMacroTitle, UpdateSourceTrigger=PropertyChanged}"
+                                     Padding="6,4" Margin="0,0,0,10"/>
+
+                            <UniformGrid Columns="2" Margin="0,0,0,6">
+                                <Button Command="{Binding SaveMacroCommand}" Content="💾 保存 (JSON)"
+                                        Background="#0F172A" Foreground="White" Margin="0,0,4,0"/>
+                                <Button Command="{Binding LoadMacroCommand}" Content="📂 読込 (JSON)"
+                                        Background="#334155" Foreground="White" Margin="4,0,0,0"/>
+                            </UniformGrid>
+
+                            <Button Command="{Binding ClearMacroCommand}" Content="🗑 マクロクリア"
+                                    Background="#E2E8F0" Foreground="#475569"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
-            </Border>
+            </ScrollViewer>
 
-            <!-- ファイル操作 -->
-            <Border Grid.Column="1" Background="#FFFFFF" CornerRadius="6" Padding="14" Margin="6,0,0,0"
-                    BorderBrush="#E2E8F0" BorderThickness="1">
-                <StackPanel>
-                    <TextBlock Text="ファイル保存・読込" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,10"/>
-                    <Button Command="{Binding SaveMacroCommand}" Content="💾 マクロ保存 (JSON)"
-                            Padding="8,6" Margin="0,0,0,6" Background="#0F172A" Foreground="White" BorderThickness="0" Cursor="Hand"/>
-                    <Button Command="{Binding LoadMacroCommand}" Content="📂 マクロ読込 (JSON)"
-                            Padding="8,6" Margin="0,0,0,6" Background="#334155" Foreground="White" BorderThickness="0" Cursor="Hand"/>
-                    <Button Command="{Binding ClearMacroCommand}" Content="🗑 マクロクリア"
-                            Padding="8,6" Background="#E2E8F0" Foreground="#475569" BorderThickness="0" Cursor="Hand"/>
-                </StackPanel>
+            <!-- 右ペイン: マクロイベント一覧 (DataGrid) & イベント編集 (要件2, 3, 4) -->
+            <Border Grid.Column="1" Style="{StaticResource CardPanel}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- ヘッダー情報 -->
+                        <RowDefinition Height="*"/>    <!-- DataGrid -->
+                        <RowDefinition Height="Auto"/> <!-- 選択イベント編集バー -->
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="2,0,2,8">
+                        <TextBlock Text="記録イベント一覧" FontWeight="Bold" FontSize="13" Foreground="#1E293B" VerticalAlignment="Center"/>
+                        <TextBlock HorizontalAlignment="Right" Foreground="#64748B" FontSize="11" VerticalAlignment="Center"
+                                   Text="※行を選択して待機時間の編集や個別削除が可能です"/>
+                    </Grid>
+
+                    <!-- DataGrid (UI仮想化により大量イベントでも軽快動作) -->
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding MacroEvents}"
+                              SelectedItem="{Binding SelectedEvent}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserSortColumns="False"
+                              CanUserResizeRows="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#F1F5F9"
+                              Background="#FFFFFF"
+                              BorderBrush="#E2E8F0"
+                              BorderThickness="1"
+                              RowHeight="26"
+                              VirtualizingStackPanel.IsVirtualizing="True"
+                              VirtualizingStackPanel.VirtualizationMode="Recycling"
+                              ScrollViewer.CanContentScroll="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding Index}" Width="45"/>
+                            <DataGridTextColumn Header="待機(ms)" Binding="{Binding WaitMs, StringFormat={}{0} ms}" Width="75"/>
+                            <DataGridTextColumn Header="経過時間" Binding="{Binding TimeOffsetMs, StringFormat={}{0} ms}" Width="85"/>
+                            <DataGridTextColumn Header="操作種別" Binding="{Binding EventTypeDisplay}" Width="110"/>
+                            <DataGridTextColumn Header="キー / ボタン" Binding="{Binding KeyOrButtonDisplay}" Width="100"/>
+                            <DataGridTextColumn Header="X" Binding="{Binding X}" Width="55"/>
+                            <DataGridTextColumn Header="Y" Binding="{Binding Y}" Width="55"/>
+                            <DataGridTextColumn Header="詳細" Binding="{Binding DetailsDisplay}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- 選択イベント編集コントロール (要件3, 4) -->
+                    <Border Grid.Row="2" Background="#F8FAFC" CornerRadius="4" BorderBrush="#E2E8F0" BorderThickness="1"
+                            Padding="10,8" Margin="0,8,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="選択中イベントの待機時間:" VerticalAlignment="Center"
+                                       Foreground="#475569" FontWeight="SemiBold" Margin="0,0,8,0"/>
+
+                            <TextBox Grid.Column="1" Width="80" VerticalContentAlignment="Center"
+                                     Text="{Binding SelectedEventWaitMs, UpdateSourceTrigger=PropertyChanged}"
+                                     IsEnabled="{Binding HasSelectedEvent}" Margin="0,0,6,0"/>
+
+                            <TextBlock Grid.Column="2" Text="ms" VerticalAlignment="Center" Foreground="#64748B" Margin="0,0,12,0"/>
+
+                            <Button Grid.Column="3" HorizontalAlignment="Left"
+                                    Command="{Binding UpdateSelectedEventWaitMsCommand}" Content="✓ 待機時間を更新"
+                                    Background="#0284C7" Foreground="White" Padding="12,5"/>
+
+                            <Button Grid.Column="4" Command="{Binding DeleteSelectedEventCommand}" Content="🗑 選択イベントを削除"
+                                    Background="#DC2626" Foreground="White" Padding="12,5"/>
+                        </Grid>
+                    </Border>
+                </Grid>
             </Border>
         </Grid>
 
-        <!-- 5. 緊急停止案内バナー -->
-        <Border Grid.Row="4" Background="#FEF3C7" CornerRadius="6" Padding="12,8"
-                BorderBrush="#FDE68A" BorderThickness="1">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBlock Text="⚠ 緊急停止ホットキー: " FontWeight="Bold" Foreground="#92400E"/>
-                <TextBlock Text="再生中に [F12] キーを押すと、即座にすべての自動操作を強制中断し安全に停止します。" Foreground="#B45309"/>
-            </StackPanel>
-        </Border>
+        <!-- 3. 再生進捗 & 緊急停止案内バナー (要件1, 7) -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 再生進捗バー & カウンター -->
+            <Border Grid.Row="0" Style="{StaticResource CardPanel}" Padding="10,8" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="再生進捗: " FontWeight="Bold" Foreground="#475569"/>
+                            <TextBlock Text="{Binding LoopProgressText}" FontWeight="SemiBold" Foreground="#2563EB" Margin="0,0,16,0"/>
+                            <TextBlock Text="イベント進捗: " Foreground="#64748B"/>
+                            <TextBlock Text="{Binding EventProgressText}" FontWeight="SemiBold" Foreground="#0F172A"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <ProgressBar Grid.Row="1" Height="6" Minimum="0"
+                                 Maximum="{Binding PlaybackTotalEvents, FallbackValue=100}"
+                                 Value="{Binding PlaybackCurrentEvent, FallbackValue=0}"
+                                 Foreground="#2563EB" Background="#E2E8F0" BorderThickness="0"/>
+                </Grid>
+            </Border>
+
+            <!-- 緊急停止案内バナー -->
+            <Border Grid.Row="1" Background="#FEF3C7" CornerRadius="4" Padding="10,6"
+                    BorderBrush="#FDE68A" BorderThickness="1">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="⚠ 緊急停止ホットキー: " FontWeight="Bold" Foreground="#92400E"/>
+                    <TextBlock Text="再生中または一時停止中に [F12] キーを押すと、即座にすべての自動入力を強制解放し安全に停止します。"
+                               Foreground="#B45309"/>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

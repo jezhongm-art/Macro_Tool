@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MacroTool")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+be482cd148a5023ad7b39c2f5890d55d9ea65448")]
 [assembly: System.Reflection.AssemblyProductAttribute("MacroTool")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MacroTool")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

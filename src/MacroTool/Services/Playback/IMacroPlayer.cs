@@ -10,6 +10,10 @@ public interface IMacroPlayer : IDisposable
     event Action? PlaybackCancelled;
 
     bool IsPlaying { get; }
+    bool IsPaused { get; }
+    int CurrentLoop { get; }
     Task PlayAsync(MacroScript script, PlaybackSettings settings, CancellationToken ct);
+    void Pause();
+    void Resume();
     void Stop();
 }

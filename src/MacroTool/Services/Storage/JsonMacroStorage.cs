@@ -50,15 +50,28 @@ public class JsonMacroStorage : IMacroStorage
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(json);
 
+        using var doc = JsonDocument.Parse(json);
+        if (!doc.RootElement.TryGetProperty("schemaVersion", out var versionElement) &&
+            !doc.RootElement.TryGetProperty("SchemaVersion", out versionElement))
+        {
+            throw new InvalidDataException("マクロファイルに schemaVersion が存在しません。不正なマクロ形式です。");
+        }
+
+        string? schemaVersion = versionElement.GetString();
+        if (string.IsNullOrWhiteSpace(schemaVersion))
+        {
+            throw new InvalidDataException("マクロファイルの schemaVersion が空です。不正なマクロ形式です。");
+        }
+
+        if (!string.Equals(schemaVersion, "1.0", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new NotSupportedException($"未対応のスキーマバージョンです: '{schemaVersion}' (対応バージョン: '1.0')");
+        }
+
         var script = JsonSerializer.Deserialize<MacroScript>(json, JsonOptions);
         if (script == null)
         {
             throw new JsonException("マクロファイルのパースに失敗しました。JSONの構造が不正です。");
-        }
-
-        if (string.IsNullOrWhiteSpace(script.SchemaVersion))
-        {
-            throw new InvalidDataException("マクロファイルに schemaVersion が存在しません。");
         }
 
         return script;
